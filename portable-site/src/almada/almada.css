@@ -138,6 +138,36 @@
   max-width: 1090px;
 }
 
+.almada-tournament-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .48fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+}
+
+.almada-tournament-photo {
+  width: min(100%, 340px, calc(var(--hero-room, 650px) * .46));
+  margin: 0;
+  justify-self: end;
+}
+
+.almada-tournament-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.almada-tournament-photo figcaption {
+  margin-top: 10px;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.almada-page :is(.almada-hero-photo, .almada-tournament-photo) a {
+  color: inherit;
+  text-underline-offset: .16em;
+}
+
 .almada-context h2 {
   margin-top: 14px;
   font-size: clamp(2.8rem, 5.8vw, 5.25rem);
@@ -208,6 +238,7 @@ body:has(.journey-header) .almada-page #lectura.hb-material-reading {
   }
 
   .almada-hero-grid,
+  .almada-tournament-layout,
   .almada-institutions,
   .almada-perspectives {
     grid-template-columns: minmax(0, 1fr);
@@ -223,6 +254,11 @@ body:has(.journey-header) .almada-page #lectura.hb-material-reading {
 
   .almada-hero-photo {
     width: min(100%, 440px);
+    justify-self: start;
+  }
+
+  .almada-tournament-photo {
+    width: min(100%, 320px);
     justify-self: start;
   }
 }

@@ -64,8 +64,10 @@ export const creditsContent = {
     ],
     rights: [
       <>Texto de Cecilia Almada, publicado en <em>HistELA</em>. La versión de lectura conserva el contenido académico de la edición de cátedra en formato de texto. Licencia indicada en el PDF de base: {link('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0')}.</>,
-      <>Fotografía de Inicio: Archivo General de la Nación, Fondo Secretaría de Informaciones. {link('https://commons.wikimedia.org/wiki/File:Argentina_-_Eva_Per%C3%B3n_en_Campeonato_de_f%C3%BAtbol_infantil.jpg', 'Ficha de la fotografía en Wikimedia Commons')}.</>,
-      <>Monograma y Contexto: elaboración didáctica de +TEC UNAHUR.</>,
+      <>Fotografía de Inicio: Archivo General de la Nación, según {link('https://www.c5n.com/sociedad/los-juegos-evita-el-torneo-que-integro-los-ninos-al-deporte-la-aparicion-diego-maradona-la-creacion-del-club-sacachispas-n208892', 'C5N')}.</>,
+      <>Retrato de Cecilia Almada: perfil de la autora en LinkedIn.</>,
+      <>Fotografía de Contexto: Diego Maradona junto a Alberto Pacheco, en {link('https://www.elgrafico.com.ar/articulo/%C2%A1habla-memoria!/21519/el-diego-de-los-evita', 'El Diego de los Evita, El Gráfico')}.</>,
+      <>Contexto: elaboración didáctica de +TEC UNAHUR.</>,
     ],
   },
   pineauDictadura: {
