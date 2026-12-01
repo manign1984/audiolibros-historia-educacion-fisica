@@ -12,6 +12,8 @@ Las miniaturas de Almada y Arata–Mariño llenan la tarjeta con un recorte que 
 
 Las miniaturas de Feiguin–Aisenstein, Marcaida–Scaltritti, Scharagrodsky y Soares también usan la imagen de sus respectivas portadas del carrusel.
 
+Las 18 lecturas del carrusel cuentan con una sinopsis breve. Las diez incorporaciones se basan en los contenidos de los recorridos de cada obra.
+
 ## Biblioteca · Cierre de las 18 portadas de carrusel y catálogo (14/11/2026)
 
 Se definieron las **últimas tres portadas** y se actualizó **Almada**, por decisión editorial de la Biblioteca Digital +TEC UNAHUR. Las cuatro obras comparten exactamente la misma fotografía histórica entre el carrusel y la miniatura del catálogo, evitando portadas tipográficas o imágenes dispares. Los títulos bibliográficos, enlaces, rutas, audio, notas, progreso, lector y estado de disponibilidad permanecen intactos. El tratamiento de imágenes verticales/cuadradas prioriza mostrar la fotografía íntegra en lugar de sacrificar pancartas, rostros y prácticas por el recorte `object-fit: cover`. Se mantiene la presentación textual de portada/continuación acordada en la PR #171.

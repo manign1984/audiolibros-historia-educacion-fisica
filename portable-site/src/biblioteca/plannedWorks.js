@@ -60,6 +60,7 @@ const readablePlannedWorks = {
     description: 'Una comparación entre los programas de Educación Física para la escuela media y la primaria permite seguir los debates sobre la gimnasia, el movimiento y la formación docente entre 1958 y 1968.',
   },
   'levoratti-debates-ef': {
+    description: 'Dos documentos curriculares permiten ver cómo las ciencias sociales cambiaron la manera de pensar el cuerpo y el movimiento en la formación docente.',
     artwork: 'assets/levoratti-debates-ef/volley-sabana-mubahdef.jpg',
     heroArtwork: 'assets/levoratti-debates-ef/volley-sabana-mubahdef.jpg',
     heroCaption: '«Vóley sábana» en los años noventa. Juegos modificados y nuevas formas de enseñar Educación Física.',
@@ -69,6 +70,7 @@ const readablePlannedWorks = {
     historicalPeriod: 'Formación docente y debates curriculares · 1993–2015',
   },
   'thwaites-rey-democracia-argentina': {
+    description: 'De la recuperación democrática a la crisis de 2001 y la posconvertibilidad, el artículo examina cómo el neoliberalismo condicionó la intervención del Estado.',
     heroCaption: 'Buenos Aires, 2001: Estallido del modelo neoliberal.',
     status: 'available',
     sortAuthor: 'Thwaites Rey, Mabel',
@@ -80,6 +82,7 @@ const readablePlannedWorks = {
     heroArtwork: 'assets/thwaites-rey/buenos-aires-2001.jpg',
   },
   'torre-pastoriza-bienestar': {
+    description: 'El capítulo analiza cómo el primer peronismo aceleró la movilidad social y amplió el acceso de las familias trabajadoras a la vivienda, la educación y las vacaciones.',
     heroCaption: 'Niños en Chapadmalal, hacia 1950. Representación gráfica de la democratización del bienestar.',
     status: 'available',
     duration: 8299.964082,
@@ -89,6 +92,7 @@ const readablePlannedWorks = {
     artwork: 'assets/torre-pastoriza/chapadmalal-1950.webp',
   },
   'feiguin-aisenstein-sujetos': {
+    description: 'Las reglas de ingreso, los rituales y la vida en el internado del INEF General Belgrano muestran cómo el instituto buscaba formar profesores y líderes.',
     heroCaption: 'Izado de bandera en el INEF General Belgrano. Formar líderes y salvar a los jóvenes.',
     status: 'available',
     duration: 2815.059592,
@@ -99,6 +103,7 @@ const readablePlannedWorks = {
     heroArtwork: 'assets/feiguin-aisenstein/formacion-inef-carrusel.webp',
   },
   'almada-privilegiados': {
+    description: 'Los campeonatos infantiles permiten ver cómo el primer peronismo amplió el acceso al deporte y vinculó esa política con la atención y el control sanitario.',
     heroCaption: 'Eva Perón da el puntapié inicial en un campeonato infantil de fútbol, 1948. El acceso al deporte como ampliación de ciudadanía.',
     status: 'text',
     stateKey: 'almada-privilegiados-text-page-v1',
@@ -107,6 +112,7 @@ const readablePlannedWorks = {
     heroArtwork: 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Argentina_-_Eva_Per%C3%B3n_en_Campeonato_de_f%C3%BAtbol_infantil.jpg',
   },
   'arata-marino-auroras-tempestades': {
+    description: 'El debate por la enseñanza laica o libre, la planificación estatal y la educación popular muestran qué proyectos educativos se disputaron entre 1955 y 1976.',
     artwork: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Laica_o_Libre_1959.jpg',
     heroArtwork: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Laica_o_Libre_1959.jpg',
     heroCaption: 'Movilización en defensa de la enseñanza laica. «Planes de estudio democráticos, laicos, racionales y científicos».',
@@ -117,6 +123,7 @@ const readablePlannedWorks = {
     readingDetail: 'Audiolibro con seguimiento aproximado por párrafos y cuaderno de lectura',
   },
   'melano-militares-juramentados': {
+    description: 'La reapertura del INEF General Belgrano en San Fernando permite examinar el papel de las redes de egresados y sus vínculos con el poder militar en 1977.',
     heroCaption: 'Reapertura del INEF Gral. Belgrano. Volver al hogar, volver al espíritu.',
     status: 'text',
     historicalPeriod: 'Formación docente, dictadura y redes de poder · 1967–1981',
@@ -127,6 +134,7 @@ const readablePlannedWorks = {
     heroArtwork: 'assets/melano/resolucion-543-carrusel.webp',
   },
   'lionetti-escuela-republicana': {
+    description: 'La escuela pública buscó formar ciudadanos a fines del siglo XIX. Lionetti examina cómo esa tarea combinó escolarización, educación patriótica y disciplina corporal.',
     artwork: 'https://pbs.twimg.com/media/F0hQOq4X0AALbUU.jpg',
     heroArtwork: 'https://pbs.twimg.com/media/F0hQOq4X0AALbUU.jpg',
     heroCaption: 'Escuela de niñas (1889). Educar para la República, en una ciudadanía todavía desigual.',
@@ -136,6 +144,7 @@ const readablePlannedWorks = {
     readingDetail: 'Lectura académica íntegra y cuaderno de notas',
   },
   'soares-corrientes-gimnasticas': {
+    description: 'Las corrientes gimnásticas europeas hicieron del movimiento un objeto de medición y enseñanza. Soares también recorre propuestas que exploraron el gesto expresivo.',
     heroCaption: 'Gimnasia sueca en Estocolmo. La ciencia del siglo XIX se hace gimnasia.',
     status: 'available',
     duration: 3113.377959,
@@ -146,6 +155,7 @@ const readablePlannedWorks = {
     readingDetail: 'Seguimiento aproximado por párrafos',
   },
   'marcaida-scaltritti-estado-nacional': {
+    description: 'Entre Caseros y la federalización de Buenos Aires, el capítulo examina cómo los conflictos entre provincias, las alianzas y la economía dieron forma al Estado nacional.',
     artwork: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Aduana_Taylor_y_muelle_de_cargas_visto_desde_el_r%C3%ADo.jpg',
     heroArtwork: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Aduana_Taylor_y_muelle_de_cargas_visto_desde_el_r%C3%ADo.jpg',
     heroCaption: 'Aduana de Taylor (inaugurada en 1857). El poder porteño en la disputa por el Estado.',
