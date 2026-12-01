@@ -160,10 +160,12 @@
   .library-page .hero-art--almada-privilegiados {object-position:center 23%;}
   .library-page .hero-art--levoratti-gimnasia-1958-1968 {object-position:right top;}
 }
-@media (max-width:760px) {
+@media (max-width:760px),
+       (max-width:960px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) {
   .library-page .hero-art--almada-privilegiados,
   .library-page .hero-art--arata-marino-auroras-tempestades,
   .library-page .hero-art--levoratti-gimnasia-1958-1968 {
+    mask-image:none;
     object-fit:contain;
     object-position:center top;
   }
