@@ -185,7 +185,7 @@ function Hero({ saved, toggle }) {
     {catalog.map((item, i) => {
       const artwork = item.heroArtwork ?? item.artwork;
       const imageSrc = /^https?:\/\//i.test(artwork ?? '') ? artwork : href(artwork);
-      const artClass = `hero-art ${i === index ? 'is-active' : ''}`;
+      const artClass = `hero-art hero-art--${item.id} ${i === index ? 'is-active' : ''}`;
       return artwork ? <img
         key={item.id}
         className={artClass}

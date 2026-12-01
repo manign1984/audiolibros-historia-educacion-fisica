@@ -294,6 +294,7 @@ assert.match(heroSection, /catalog\.map\(\(item, i\) => <button/, 'Cada ficha ti
 assert.match(heroSection, /item\.heroArtwork \?\? item\.artwork/, 'El carrusel admite una imagen distinta de la tarjeta.');
 const thwaites = allCatalog.find(({ id }) => id === 'thwaites-rey-democracia-argentina');
 assert.equal(thwaites.heroArtwork, 'assets/thwaites-rey/buenos-aires-2001.jpg');
+assert.equal(thwaites.artwork, thwaites.heroArtwork, 'Thwaites Rey: misma fotografía en carrusel y miniatura.');
 await access(new URL('../public/' + thwaites.heroArtwork, import.meta.url));
 const feiguinResults = filterCatalog(allCatalog, 'FEIGUÍN');
 assert.deepEqual(feiguinResults.map(({ id }) => id), ['feiguin-aisenstein-sujetos']);
