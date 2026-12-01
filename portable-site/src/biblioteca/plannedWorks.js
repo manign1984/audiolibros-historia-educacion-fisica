@@ -95,7 +95,7 @@ const readablePlannedWorks = {
     stateKey: 'feiguin-aisenstein-sujetos-reader-state-v1',
     historicalPeriod: 'Formación docente e internado · 1938–1967',
     readingDetail: 'Seguimiento aproximado por párrafos y cuaderno de lectura',
-    artwork: 'assets/feiguin-aisenstein/portada.webp',
+    artwork: 'assets/feiguin-aisenstein/formacion-inef-carrusel.webp',
     heroArtwork: 'assets/feiguin-aisenstein/formacion-inef-carrusel.webp',
   },
   'almada-privilegiados': {
@@ -140,11 +140,13 @@ const readablePlannedWorks = {
     status: 'available',
     duration: 3113.377959,
     historicalPeriod: 'Gimnasias europeas · siglo XIX',
+    artwork: 'assets/soares/gimnasia-sueca-carrusel.webp',
     heroArtwork: 'assets/soares/gimnasia-sueca-carrusel.webp',
     stateKey: 'soares-corrientes-gimnasticas-paragraph-state-v1',
     readingDetail: 'Seguimiento aproximado por párrafos',
   },
   'marcaida-scaltritti-estado-nacional': {
+    artwork: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Aduana_Taylor_y_muelle_de_cargas_visto_desde_el_r%C3%ADo.jpg',
     heroArtwork: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Aduana_Taylor_y_muelle_de_cargas_visto_desde_el_r%C3%ADo.jpg',
     heroCaption: 'Aduana de Taylor (inaugurada en 1857). El poder porteño en la disputa por el Estado.',
     status: 'review',

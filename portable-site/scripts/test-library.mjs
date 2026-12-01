@@ -238,6 +238,10 @@ for (const [id, caption] of Object.entries(agreedCaptions)) {
     `Mantener el epígrafe editorial aprobado de ${id}.`);
 }
 const coverSourceById = {
+  'feiguin-aisenstein-sujetos': 'assets/feiguin-aisenstein/formacion-inef-carrusel.webp',
+  'marcaida-scaltritti-estado-nacional': 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Aduana_Taylor_y_muelle_de_cargas_visto_desde_el_r%C3%ADo.jpg',
+  'scharagrodsky-constitucion-ef': 'assets/scharagrodsky-ronda-carrusel.webp',
+  'soares-corrientes-gimnasticas': 'assets/soares/gimnasia-sueca-carrusel.webp',
   'arata-marino-auroras-tempestades': 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Laica_o_Libre_1959.jpg',
   'levoratti-gimnasia-1958-1968': 'https://www.facdef.unt.edu.ar/images/img020.jpg',
   'levoratti-debates-ef': 'assets/levoratti-debates-ef/volley-sabana-mubahdef.jpg',
