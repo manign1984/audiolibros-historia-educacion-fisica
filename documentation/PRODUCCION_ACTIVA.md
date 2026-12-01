@@ -12,6 +12,8 @@ Inicio muestra a Eva y Juan Domingo Perón junto a jóvenes de Sacachispas en la
 
 Inicio dispone la foto de Sacachispas como fondo amplio en escritorio, con un fundido hacia el texto y un epígrafe superpuesto en la esquina inferior derecha. En pantallas angostas, la fotografía y su epígrafe aparecen debajo de la presentación.
 
+En la segunda pantalla de Contexto, la foto de Maradona ocupa en escritorio todo el alto del bloque. El epígrafe se superpone al pie de la imagen con el estilo de Inicio.
+
 ## Scharagrodsky · Fotografías de Inicio y Autor (01/12/2026)
 
 Inicio incorpora la fotografía de Enrique Romero Brest con una comisión de egresadas y egresados del INSEF de Buenos Aires, aportada por el responsable. Autor usa la versión de mayor resolución del retrato y conserva su epígrafe y crédito. Se retiró la nota de síntesis del cierre de la segunda perspectiva de Contexto.
