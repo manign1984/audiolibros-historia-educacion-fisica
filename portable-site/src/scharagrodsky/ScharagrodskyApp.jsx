@@ -31,7 +31,12 @@ export default function ScharagrodskyApp() {
               <p className="sch-subtitle">Tensiones, conflictos y disputas con la matriz militar en las primeras décadas del siglo XX</p>
               <p className="sch-hero-question">¿Qué cuerpos y qué ciudadanía debía formar la escuela?</p>
             </div>
-            <figure><img src="/assets/scharagrodsky-disputas.svg" alt="Dos tramas se entrecruzan alrededor de la escuela: composición conceptual de un campo en disputa." width="680" height="640" fetchPriority="high" /><figcaption>Un campo en disputa · Composición editorial del proyecto.</figcaption></figure>
+            <figure className="sch-hero-photo">
+              <img src={`${import.meta.env.BASE_URL}assets/scharagrodsky-romero-brest-insef.webp`}
+                alt="Retrato grupal al aire libre, con Romero Brest sentado en la primera fila."
+                width="2048" height="1529" fetchPriority="high" />
+              <figcaption>Enrique Romero Brest con una comisión de egresadas y egresados del INSEF de Buenos Aires.</figcaption>
+            </figure>
           </div>
           <div className="sch-hero-bottom"><p><strong>1898–1938</strong><span>Saberes · Instituciones · Ciudadanía</span></p><p>Texto académico, audiolibro y cuaderno de lectura.<br />Incluye 29 notas y bibliografía.</p></div>
         </div>
@@ -39,7 +44,7 @@ export default function ScharagrodskyApp() {
       <section id="autor" className="sch-screen sch-author" aria-label="Sobre Pablo Ariel Scharagrodsky">
         <AuthorBiography name="Pablo Ariel Scharagrodsky" initial="PS" role="Historia de la educación · Cuerpo y género"
           summary="Doctor en Ciencias Sociales y Humanas por la Universidad Nacional de Quilmes, docente e investigador en esa universidad y en la Universidad Nacional de La Plata. Estudia la historia de la educación, el cuerpo, las pedagogías feministas y los estudios de género. Sus trabajos permiten interrogar cómo las prácticas educativas producen y disputan sentidos sobre los cuerpos y las diferencias."
-          image="/assets/scharagrodsky-retrato-unq.jpg" imageAlt="Retrato de Pablo Ariel Scharagrodsky" credit="Fuente del retrato y la biografía: Agencia de Noticias Científicas de la UNQ, 2022." biographyUrl="https://agencia.unq.edu.ar/?p=8369" />
+          image={`${import.meta.env.BASE_URL}assets/scharagrodsky-retrato.webp`} imageAlt="Retrato de Pablo Ariel Scharagrodsky" credit="Fuente del retrato y la biografía: Agencia de Noticias Científicas de la UNQ, 2022." biographyUrl="https://agencia.unq.edu.ar/?p=8369" />
       </section>
       <section id="contexto" aria-label="Contexto: dos perspectivas para la lectura">
         <div className="sch-screen sch-context" aria-labelledby="sch-context-title">
@@ -57,7 +62,7 @@ export default function ScharagrodskyApp() {
           <div className="sch-inner sch-context-inner">
             <header><div className="sch-top"><JourneyBlockLabel sectionId="contexto" /><span>Perspectiva 2 de 2</span></div><h2 id="sch-scenes-title">Tres escenas.<br /><em>Una disputa que cambia.</em></h2><p className="sch-lead">Los conflictos no ocurrieron solo en los libros. Se desplegaron en conmemoraciones, comisiones oficiales y decisiones sobre la formación docente.</p></header>
             <ol className="sch-scene-grid">{scenes.map(scene => <li key={scene.date}><span className="sch-date">{scene.date}</span><h3>{scene.title}</h3><p>{scene.text}</p><p className="sch-scene-question">{scene.question}</p></li>)}</ol>
-            <footer className="sch-context-foot"><p className="sch-question">Las prácticas corporales también son decisiones políticas y pedagógicas.</p><p className="sch-source">Síntesis didáctica basada en Introducción, El «combate» por el Instituto y Doble golpe. Las escenas seleccionadas orientan la lectura; no reemplazan su argumentación.</p></footer>
+            <footer className="sch-context-foot"><p className="sch-question">Las prácticas corporales también son decisiones políticas y pedagógicas.</p></footer>
           </div>
         </div>
       </section>

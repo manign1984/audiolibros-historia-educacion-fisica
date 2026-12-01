@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Scharagrodsky · Fotografías de Inicio y Autor (01/12/2026)
+
+Inicio incorpora la fotografía de Enrique Romero Brest con una comisión de egresadas y egresados del INSEF de Buenos Aires, aportada por el responsable. Autor usa la versión de mayor resolución del retrato y conserva su epígrafe y crédito. Se retiró la nota de síntesis del cierre de la segunda perspectiva de Contexto.
+
 ## Biblioteca · Encuadres del catálogo y del carrusel (01/12/2026)
 
 Las miniaturas de Almada y Arata–Mariño llenan la tarjeta con un recorte que prioriza las figuras y las pancartas. El catálogo de Thwaites Rey comparte la fotografía de Buenos Aires en 2001 con el carrusel. Las portadas de Almada, Arata–Mariño y Levoratti (1958–1968) incorporan en escritorio un fundido lateral hacia el fondo oscuro. Cada fotografía conserva su encuadre durante la transición del carrusel.
