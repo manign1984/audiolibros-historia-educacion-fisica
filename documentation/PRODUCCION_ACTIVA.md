@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Almada · Fotografías de Inicio, Autor y Contexto (01/12/2026)
+
+Inicio muestra a Eva y Juan Domingo Perón junto a jóvenes de Sacachispas en la copia aportada por el responsable, con atribución al AGN según C5N. El retrato de Autor proviene de LinkedIn. La segunda pantalla de Contexto incorpora una fotografía de Maradona junto a Alberto Pacheco en la reanudación de los Juegos Evita en 1973, publicada por El Gráfico. Los epígrafes y Créditos registran la procedencia.
+
 ## Scharagrodsky · Fotografías de Inicio y Autor (01/12/2026)
 
 Inicio incorpora la fotografía de Enrique Romero Brest con una comisión de egresadas y egresados del INSEF de Buenos Aires, aportada por el responsable. Autor usa la versión de mayor resolución del retrato y conserva su epígrafe y crédito. Se retiró la nota de síntesis del cierre de la segunda perspectiva de Contexto.
