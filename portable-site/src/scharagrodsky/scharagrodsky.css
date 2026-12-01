@@ -23,7 +23,8 @@ body:has(.journey-header) .scharagrodsky-page #inicio {padding-block:0;}
   align-items:center;
   flex:1;
 }
-.sch-hero-byline {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+.sch-hero-byline {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;}
+#inicio .sch-hero-byline .journey-block-label {margin:0;}
 .sch-byline {font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;}
 .sch-hero h1 {font:700 clamp(35px,min(4.4vw,calc(var(--sch-room)/12)),70px)/1.06 'Archivo',sans-serif;letter-spacing:-.045em;margin:22px 0;text-wrap:balance;}
 .sch-hero h1 em,.sch-context h2 em {font-style:normal;color:var(--sch-rust);}
