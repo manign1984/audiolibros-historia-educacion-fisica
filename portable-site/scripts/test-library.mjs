@@ -56,6 +56,9 @@ const expectedCardContinuations = {
   'levoratti-gimnasia-1958-1968': 'En la educación primaria y el nivel medio. Un estudio sobre las perspectivas teóricas en circulación (Argentina, 1958–1968)',
 };
 assert.equal(allCatalog.length, 18, 'Las dieciocho obras de apertura siguen disponibles.');
+for (const entry of allCatalog) {
+  assert.ok(entry.description?.trim(), `${entry.id}: la portada del carrusel debe incluir una sinopsis.`);
+}
 assert.equal(allCatalog.filter((entry) => entry.cardContinuation !== undefined).length, 18,
   'La selección editorial define explícitamente la continuación de cada miniatura.');
 assert.equal(allCatalog.filter((entry) => entry.cardContinuation).length, 17,
