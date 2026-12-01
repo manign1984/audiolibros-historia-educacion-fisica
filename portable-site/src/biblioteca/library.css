@@ -119,7 +119,6 @@
 }
 .library-page .hero--soares-corrientes-gimnasticas .hero-art.is-active {object-position:65% 75%;}
 .library-page .hero--thwaites-rey-democracia-argentina .hero-art {object-position:50% 65%;}
-.library-page .hero--almada-privilegiados .hero-art {object-position:50% 68%;}
 .library-page .hero-content {max-width:min(100%, 660px);}
 .library-page .hero-author {margin:clamp(4px,2.6cqh,26px) 0 clamp(8px,2cqh,15px);}
 .library-page .hero-description {
@@ -148,30 +147,31 @@
   .library-page .hero-content h1 {font-size:clamp(26px, min(7.5vw, 6.5cqh), 45px);}
   .library-page .hero-content h1.hero-title--long {font-size:clamp(24px, min(6.4vw, 5.8cqh), 39px);}
   .library-page .hero-content h1 > span {font-size:clamp(18px, 4.7vw, 24px);}
-  .library-page .hero--almada-privilegiados .hero-art {object-position:53% 50%;}
 }
-/* Fuente fotográfica completa en portadas de formato original vertical o cuadrado.
-   Evitar que el recorte 16:10 elimine pancartas, rostros o prácticas corporales. */
-.library-page .hero--arata-marino-auroras-tempestades .hero-art,
-.library-page .hero--levoratti-gimnasia-1958-1968 .hero-art,
-.library-page .hero--almada-privilegiados .hero-art {
-  object-fit:contain;
-  object-position:right center;
-}
-.library-page .cover--arata-marino-auroras-tempestades img,
-.library-page .cover--levoratti-gimnasia-1958-1968 img,
-.library-page .cover--almada-privilegiados img {
-  object-fit:contain;
-  object-position:center;
+/* El fundido acompaña a cada foto durante el cambio de diapositiva. */
+@media (min-width:761px) {
+  .library-page .hero-art--almada-privilegiados,
+  .library-page .hero-art--arata-marino-auroras-tempestades,
+  .library-page .hero-art--levoratti-gimnasia-1958-1968 {
+    width:min(76%, 165cqh);
+    mask-image:linear-gradient(to right, transparent, #000 42%);
+    object-position:center top;
+  }
+  .library-page .hero-art--almada-privilegiados {object-position:center 23%;}
+  .library-page .hero-art--levoratti-gimnasia-1958-1968 {object-position:right top;}
 }
 @media (max-width:760px) {
-  .library-page .hero--arata-marino-auroras-tempestades .hero-art,
-  .library-page .hero--levoratti-gimnasia-1958-1968 .hero-art,
-  .library-page .hero--almada-privilegiados .hero-art {
+  .library-page .hero-art--almada-privilegiados,
+  .library-page .hero-art--arata-marino-auroras-tempestades,
+  .library-page .hero-art--levoratti-gimnasia-1958-1968 {
+    object-fit:contain;
     object-position:center top;
   }
 }
 
+.library-page .cover--almada-privilegiados img {object-position:center 26%;}
+.library-page .cover--arata-marino-auroras-tempestades img {object-position:center top;}
+.library-page .cover--levoratti-gimnasia-1958-1968 img {object-fit:contain;}
 
 .library-page .hero-content .hero-meta:last-child {margin-bottom:clamp(10px,2.5cqh,22px);}
 .library-page .hero-copy {

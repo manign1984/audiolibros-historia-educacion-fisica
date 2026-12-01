@@ -76,7 +76,7 @@ const readablePlannedWorks = {
     readingDetail: 'Seguimiento aproximado por párrafos y cuaderno de lectura',
     stateKey: 'thwaites-rey-democracia-argentina-reader-state-v1',
     historicalPeriod: 'Democracia y hegemonía neoliberal · 1983–2013',
-    artwork: 'assets/thwaites-rey/plaza-de-mayo-1983.webp',
+    artwork: 'assets/thwaites-rey/buenos-aires-2001.jpg',
     heroArtwork: 'assets/thwaites-rey/buenos-aires-2001.jpg',
   },
   'torre-pastoriza-bienestar': {

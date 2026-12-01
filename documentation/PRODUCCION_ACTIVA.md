@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Biblioteca · Encuadres del catálogo y del carrusel (01/12/2026)
+
+Las miniaturas de Almada y Arata–Mariño llenan la tarjeta con un recorte que prioriza las figuras y las pancartas. El catálogo de Thwaites Rey comparte la fotografía de Buenos Aires en 2001 con el carrusel. Las portadas de Almada, Arata–Mariño y Levoratti (1958–1968) incorporan en escritorio un fundido lateral hacia el fondo oscuro. Cada fotografía conserva su encuadre durante la transición del carrusel.
+
 ## Biblioteca · Cierre de las 18 portadas de carrusel y catálogo (14/11/2026)
 
 Se definieron las **últimas tres portadas** y se actualizó **Almada**, por decisión editorial de la Biblioteca Digital +TEC UNAHUR. Las cuatro obras comparten exactamente la misma fotografía histórica entre el carrusel y la miniatura del catálogo, evitando portadas tipográficas o imágenes dispares. Los títulos bibliográficos, enlaces, rutas, audio, notas, progreso, lector y estado de disponibilidad permanecen intactos. El tratamiento de imágenes verticales/cuadradas prioriza mostrar la fotografía íntegra en lugar de sacrificar pancartas, rostros y prácticas por el recorte `object-fit: cover`. Se mantiene la presentación textual de portada/continuación acordada en la PR #171.
