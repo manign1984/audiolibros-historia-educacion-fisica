@@ -24,9 +24,12 @@ export default function ScharagrodskyApp() {
     <main className="sch-main">
       <section id="inicio" className="sch-screen sch-hero" aria-labelledby="sch-title">
         <div className="sch-inner sch-hero-inner">
-          <div className="sch-top"><JourneyBlockLabel sectionId="inicio" /><span>Capítulo académico · 2011</span></div>
           <div className="sch-hero-grid">
-            <div><p className="sch-byline">Pablo Ariel Scharagrodsky</p>
+            <div>
+              <div className="sch-hero-byline">
+                <JourneyBlockLabel sectionId="inicio" />
+                <p className="sch-byline">Pablo Ariel Scharagrodsky</p>
+              </div>
               <h1 id="sch-title">La constitución de la <em>Educación Física</em> escolar en la Argentina.</h1>
               <p className="sch-subtitle">Tensiones, conflictos y disputas con la matriz militar en las primeras décadas del siglo XX</p>
               <p className="sch-hero-question">¿Qué cuerpos y qué ciudadanía debía formar la escuela?</p>
@@ -38,11 +41,10 @@ export default function ScharagrodskyApp() {
               <figcaption>Enrique Romero Brest con una comisión de egresadas y egresados del INSEF de Buenos Aires.</figcaption>
             </figure>
           </div>
-          <div className="sch-hero-bottom"><p><strong>1898–1938</strong><span>Saberes · Instituciones · Ciudadanía</span></p><p>Texto académico, audiolibro y cuaderno de lectura.<br />Incluye 29 notas y bibliografía.</p></div>
         </div>
       </section>
       <section id="autor" className="sch-screen sch-author" aria-label="Sobre Pablo Ariel Scharagrodsky">
-        <AuthorBiography name="Pablo Ariel Scharagrodsky" initial="PS" role="Historia de la educación · Cuerpo y género"
+        <AuthorBiography name="Pablo Ariel Scharagrodsky" initial="P" role="Historia de la educación · Cuerpo y género"
           summary="Doctor en Ciencias Sociales y Humanas por la Universidad Nacional de Quilmes, docente e investigador en esa universidad y en la Universidad Nacional de La Plata. Estudia la historia de la educación, el cuerpo, las pedagogías feministas y los estudios de género. Sus trabajos permiten interrogar cómo las prácticas educativas producen y disputan sentidos sobre los cuerpos y las diferencias."
           image={`${import.meta.env.BASE_URL}assets/scharagrodsky-retrato.webp`} imageAlt="Retrato de Pablo Ariel Scharagrodsky" credit="Fuente del retrato y la biografía: Agencia de Noticias Científicas de la UNQ, 2022." biographyUrl="https://agencia.unq.edu.ar/?p=8369" />
       </section>

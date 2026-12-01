@@ -10,6 +10,8 @@
 
 Inicio incorpora la fotografía de Enrique Romero Brest con una comisión de egresadas y egresados del INSEF de Buenos Aires, aportada por el responsable. Autor usa la versión de mayor resolución del retrato y conserva su epígrafe y crédito. Se retiró la nota de síntesis del cierre de la segunda perspectiva de Contexto.
 
+Se reequilibró la portada con el título hacia la izquierda y un fundido lateral más corto para dar claridad al retrato grupal. Se quitaron los tres rótulos señalados en Inicio. Autor recuperó el tamaño, el marco, las esquinas recortadas y la inicial delineada del componente canónico, con los datos y el crédito existentes.
+
 ## Biblioteca · Encuadres del catálogo y del carrusel (01/12/2026)
 
 Las miniaturas de Almada y Arata–Mariño llenan la tarjeta con un recorte que prioriza las figuras y las pancartas. El catálogo de Thwaites Rey comparte la fotografía de Buenos Aires en 2001 con el carrusel. Las portadas de Almada, Arata–Mariño y Levoratti (1958–1968) incorporan en escritorio un fundido lateral hacia el fondo oscuro. Cada fotografía conserva su encuadre durante la transición del carrusel.
