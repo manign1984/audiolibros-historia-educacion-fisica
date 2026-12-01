@@ -10,6 +10,8 @@
 
 Inicio muestra a Eva y Juan Domingo Perón junto a jóvenes de Sacachispas en la copia aportada por el responsable, con atribución al AGN según C5N. El retrato de Autor proviene de LinkedIn. La segunda pantalla de Contexto incorpora una fotografía de Maradona junto a Alberto Pacheco en la reanudación de los Juegos Evita en 1973, publicada por El Gráfico. Los epígrafes y Créditos registran la procedencia.
 
+Inicio dispone la foto de Sacachispas como fondo amplio en escritorio, con un fundido hacia el texto y un epígrafe superpuesto en la esquina inferior derecha. En pantallas angostas, la fotografía y su epígrafe aparecen debajo de la presentación.
+
 ## Scharagrodsky · Fotografías de Inicio y Autor (01/12/2026)
 
 Inicio incorpora la fotografía de Enrique Romero Brest con una comisión de egresadas y egresados del INSEF de Buenos Aires, aportada por el responsable. Autor usa la versión de mayor resolución del retrato y conserva su epígrafe y crédito. Se retiró la nota de síntesis del cierre de la segunda perspectiva de Contexto.
