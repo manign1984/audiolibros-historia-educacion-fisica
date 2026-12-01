@@ -75,7 +75,7 @@
 }
 .library-page .hero-content {
   overflow:auto;
-  scrollbar-width:thin;
+  scrollbar-width:none;
   padding:4px 10px 6px 4px;
   margin-inline-start:-4px;
 }
@@ -96,6 +96,11 @@
 }
 @media(max-height:410px) {
   .library-page .hero {min-height:200px;}
+}
+@media(min-width:761px) and (pointer:fine) {
+  .library-page .hero--levoratti-debates-ef .hero-inner {
+    padding-top:clamp(12px, 3cqh, 24px);
+  }
 }
 
 
