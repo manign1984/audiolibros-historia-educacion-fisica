@@ -74,7 +74,10 @@ export default function AlmadaApp() {
                 height="527"
                 fetchPriority="high"
               />
-              <figcaption>Eva y Juan Domingo Perón junto a jóvenes de Sacachispas. Archivo General de la Nación, según <a href="https://www.c5n.com/sociedad/los-juegos-evita-el-torneo-que-integro-los-ninos-al-deporte-la-aparicion-diego-maradona-la-creacion-del-club-sacachispas-n208892" target="_blank" rel="noreferrer">C5N</a>.</figcaption>
+              <figcaption>
+                <strong>Sacachispas en los Juegos Evita</strong>
+                Eva y Juan Domingo Perón junto a jóvenes de Sacachispas. Archivo General de la Nación, según <a href="https://www.c5n.com/sociedad/los-juegos-evita-el-torneo-que-integro-los-ninos-al-deporte-la-aparicion-diego-maradona-la-creacion-del-club-sacachispas-n208892" target="_blank" rel="noreferrer">C5N</a>.
+              </figcaption>
             </figure>
           </div>
         </section>
