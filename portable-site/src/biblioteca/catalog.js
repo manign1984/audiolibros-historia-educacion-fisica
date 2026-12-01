@@ -39,7 +39,7 @@ const publishedWorks = [
     year: '2011',
     duration: 3083.755102,
     stateKey: 'scharagrodsky-constitucion-ef-reader-state-v1',
-    artwork: 'assets/scharagrodsky-disputas.svg',
+    artwork: 'assets/scharagrodsky-ronda-carrusel.webp',
     heroArtwork: 'assets/scharagrodsky-ronda-carrusel.webp',
     heroCaption: 'Clase abierta del Sistema Argentino de Educación Física (SAEF) en el Instituto Nacional Superior de Educación Física (circa 1920).',
     description: 'Las disputas entre el Sistema Argentino de Educación Física y la matriz militar: saberes, instituciones, disciplina y ciudadanía en las primeras décadas del siglo XX.',
