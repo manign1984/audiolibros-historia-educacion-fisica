@@ -27,8 +27,18 @@ export default function SoaresApp() {
         <div className="so-inner so-unit">
           <div className="so-top"><JourneyBlockLabel sectionId="inicio"/><span>Capítulo académico · 2006</span></div>
           <div className="so-hero-grid">
-            <div><p className="so-byline">Carmen Lucia Soares</p><h1 id="so-title">Las corrientes <em>gimnásticas europeas</em> y su contenido</h1><p className="so-subtitle">Una historia de rupturas y permanencias</p><p className="so-question">¿Cómo se volvió educable, medible y expresivo el gesto?</p></div>
-            <figure><img src="/assets/soares-demeny-1906.jpg" width="1200" height="801" alt="Cronofotografía de un esgrimista: varias posiciones del cuerpo y del arma quedan registradas en una misma imagen" fetchPriority="high"/><figcaption>Georges Demeny, [Fencer], 1906. The Metropolitan Museum of Art, 2010.1. Dominio público.</figcaption></figure>
+            <div className="so-hero-copy">
+              <p className="so-byline">Carmen Lucia Soares</p>
+              <h1 id="so-title">Las corrientes <em>gimnásticas europeas</em> y su contenido</h1>
+              <p className="so-subtitle">Una historia de rupturas y permanencias</p>
+              <p className="so-question">¿Cómo se volvió educable, medible y expresivo el gesto?</p>
+            </div>
+            <figure className="so-hero-photo">
+              <img src="/assets/soares-demeny-1906.jpg" width="1200" height="801"
+                alt="Cronofotografía de un esgrimista: varias posiciones del cuerpo y del arma quedan registradas en una misma imagen"
+                fetchPriority="high" />
+              <figcaption>Georges Demeny, <cite>[Fencer]</cite>, 1906. The Metropolitan Museum of Art, 2010.1. Dominio público.</figcaption>
+            </figure>
           </div>
           <div className="so-bottom"><p>El gesto entre la norma y la expresión</p><p>Capítulo · Audiolibro 51:53 · Cuaderno de lectura</p></div>
         </div>
