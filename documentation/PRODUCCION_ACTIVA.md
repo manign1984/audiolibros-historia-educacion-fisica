@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Aisenstein · Segunda pantalla de Contexto (02/12/2026)
+
+La pantalla de conciencia histórica conserva el tamaño de su título. El párrafo introductorio gana ancho y cuerpo, las descripciones se alinean bajo Pasado, Presente y Futuro y la pregunta de lectura queda debajo de su rótulo. Próximo paso: comprobación del responsable en la página publicada.
+
 ## Marcaida y Scaltritti · Fotografía de Inicio (01/12/2026)
 
 La Estación del Parque de Christiano Junior se integra como imagen de Inicio, con el encuadre y el fundido ajustados para preservar la inscripción de la fachada. La fotografía completa queda visible en pantallas angostas y el epígrafe enlaza al original.
