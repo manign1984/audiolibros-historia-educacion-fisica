@@ -180,7 +180,8 @@ export const creditsContent = {
     rights: [
       <>Lectura, escucha y anotaciones por párrafo. El seguimiento del audio es orientativo.</>,
       <>Texto y audio aportados para el trabajo didáctico. No se declara una licencia abierta ni una autorización de redistribución no documentada.</>,
-      <>Portada y diagramas de Contexto: elaboración editorial del proyecto. No son imágenes históricas, mapas territoriales ni citas textuales.</>,
+      <>Fotografía de Inicio: Estación del Parque, Ferrocarril Oeste de Buenos Aires, ca. 1870–1880. Christiano Junior · {link('https://commons.wikimedia.org/wiki/File:Ferrocarril_Oeste_de_Buenos_Aires_Estaci%C3%B3n_del_Parque_Christiano_Junior.jpg', 'Wikimedia Commons')}.</>,
+      <>Diagramas de Contexto: elaboración editorial del proyecto.</>,
       <>Proyecto +TEC · UNAHUR. Agradecemos a quienes compartieron los materiales para acompañar la lectura y el estudio autónomo.</>,
     ],
   },
