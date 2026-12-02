@@ -50,8 +50,13 @@ export default function MarcaidaApp() {
               <p className="ms-hero-intro">Conflictos, alianzas y transformaciones económicas en la formación del Estado. Un recorrido para situar el problema, leer el capítulo y construir preguntas propias.</p>
             </div>
             <figure className="ms-hero-figure">
-              <img src="/assets/marcaida-tramas.svg" alt="Diagrama editorial de líneas que convergen y se entrecruzan: una representación conceptual de conflictos, alianzas e instituciones." width="640" height="610" fetchPriority="high" />
-              <figcaption>Tramas de una construcción · Ilustración editorial del proyecto.</figcaption>
+              <img src="/assets/marcaida-estacion-del-parque.webp"
+                alt="Un tren frente al arco de la Estación del Parque. Sobre el arco se lee «Ferrocarril del Oeste» y la fecha del 30 de agosto de 1857."
+                width="2200" height="1502" fetchPriority="high" />
+              <figcaption>
+                Estación del Parque, Ferrocarril Oeste de Buenos Aires, ca. 1870–1880. Fotografía de Christiano Junior.
+                {' '}<a href="https://commons.wikimedia.org/wiki/File:Ferrocarril_Oeste_de_Buenos_Aires_Estaci%C3%B3n_del_Parque_Christiano_Junior.jpg" target="_blank" rel="noreferrer">Ver fotografía original</a>.
+              </figcaption>
             </figure>
           </div>
           <div className="ms-hero-bottom"><p><strong>1852–1880</strong><span>Capítulo académico · Cuatro apartados y bibliografía</span></p><p>Leé, escuchá y anotá por párrafos.<br />Seguimiento del audio orientativo.</p></div>
