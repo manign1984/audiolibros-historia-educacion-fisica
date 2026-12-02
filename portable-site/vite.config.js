@@ -26,9 +26,21 @@ function libraryMetadata() {
   return {
     name: 'library-metadata',
     transformIndexHtml(html) {
-      return html
-        .replaceAll('__LIBRARY_NAME__', LIBRARY_CONFIG.name)
-        .replaceAll('__LIBRARY_DESCRIPTION__', LIBRARY_CONFIG.description);
+      return {
+        html: html
+          .replaceAll('__LIBRARY_NAME__', LIBRARY_CONFIG.name)
+          .replaceAll('__LIBRARY_DESCRIPTION__', LIBRARY_CONFIG.description),
+        tags: [{
+          tag: 'link',
+          attrs: {
+            rel: 'icon',
+            type: 'image/png',
+            sizes: '32x32',
+            href: `${base}assets/biblioteca-favicon.png`,
+          },
+          injectTo: 'head',
+        }],
+      };
     },
   };
 }

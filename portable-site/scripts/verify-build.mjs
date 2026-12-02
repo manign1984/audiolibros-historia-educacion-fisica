@@ -29,6 +29,20 @@ assert.ok(libraryHtml.includes(`src="${normalizedBase}assets/`), 'La entrada de 
 assert.ok(orbuchHtml.includes(`src="${normalizedBase}assets/`), 'Orbuch debe respetar el base público.');
 assert.ok(pineauHtml.includes(`src="${normalizedBase}assets/`), 'Pineau debe respetar el base público.');
 
+function verifyFavicon(html, expectedHref, page) {
+  const icons = html.match(/<link\b[^>]*\brel="icon"[^>]*>/g) ?? [];
+  assert.equal(icons.length, 1, `${page}: debe declarar un único favicon.`);
+  assert.ok(icons[0].includes(`href="${expectedHref}"`), `${page}: ruta incorrecta del favicon.`);
+}
+
+const faviconHref = `${normalizedBase}assets/biblioteca-favicon.png`;
+await access(resolve(dist, 'assets', 'biblioteca-favicon.png'));
+verifyFavicon(libraryHtml, faviconHref, '/');
+for (const entry of workRegistry) {
+  const html = await readFile(resolve(dist, entry.path, 'index.html'), 'utf8');
+  verifyFavicon(html, faviconHref, entry.path);
+}
+
 const assetNames = await readdir(resolve(dist, 'assets'));
 assert.ok(!assetNames.includes('soares-private'), 'I04: un build ordinario nunca debe publicar materiales privados de Soares.');
 const libraryBundleName = assetNames.find((name) => /^(?:biblioteca|main)-.*\.js$/.test(name) && libraryHtml.includes(name));
@@ -272,6 +286,7 @@ console.log(`Build multipágina verificado para base ${normalizedBase}`);
 
 // The common structural measure must be present in every published build.
 const referenceHtml = await readFile(resolve(dist, 'layout/pineau-reference.html'), 'utf8');
+verifyFavicon(referenceHtml, '../assets/biblioteca-favicon.png', 'layout/pineau-reference.html');
 assert.doesNotMatch(referenceHtml, /<script\b|<audio\b|<dialog\b/i);
 assert.doesNotMatch(referenceHtml, /<iframe[^>]+\ssrc=/i);
 for (const id of ['inicio', 'autor', 'contexto', 'lectura', 'creditos']) assert.ok(referenceHtml.includes(`id="${id}"`));
