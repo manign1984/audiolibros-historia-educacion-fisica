@@ -68,7 +68,7 @@ function ContextLenses() {
       <div className="aisenstein-context__screen-inner">
         <div className="aisenstein-context__conscience-top">
           <div>
-            <p className="aisenstein-context__kicker">Segunda mirada · Conciencia histórica</p>
+            <p className="aisenstein-context__kicker">Segunda mirada</p>
             <h2 id="aisenstein-conscience-title">Conciencia<br /><em>histórica.</em></h2>
           </div>
           <div className="aisenstein-context__conscience-intro">
