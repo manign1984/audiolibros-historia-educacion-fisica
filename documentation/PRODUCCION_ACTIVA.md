@@ -6,13 +6,17 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Galak · Fuente Primaria (13/12/2026)
+
+Galak incorpora la entrevista o8hfAkLY91Q entre Contexto y Lectura sobre fondo negro. Comparte con Melano el componente FuentePrimaria y la secuencia de seis bloques. Cada obra conserva su propia paleta, su enlace al video y su epígrafe.
+
 ## Encabezado del catálogo (12/12/2026)
 
 El encabezado compartido antepone «Bloques:» a los enlaces numerados. El menú y los rótulos de cada obra toman el número del mismo orden de secciones. En pantallas estrechas la navegación se distribuye en una grilla.
 
 ## Melano · Fuente Primaria (12/12/2026)
 
-Por pedido del responsable, Melano incorpora la entrevista de YouTube dUP1KbnAdQg entre Contexto y Lectura. Solo este recorrido tiene seis bloques. Se conservan los enlaces a Lectura y Créditos. Contexto reúne en una pantalla de escritorio la cronología, los grupos y las dos fuentes. Su introducción y la presentación de Fuente Primaria comparten el tamaño de letra. En pantallas estrechas el contenido se apila.
+Por pedido del responsable, Melano incorpora la entrevista de YouTube dUP1KbnAdQg entre Contexto y Lectura. Se conservan los enlaces a Lectura y Créditos. Contexto reúne en una pantalla de escritorio la cronología, los grupos y las dos fuentes. Su introducción y la presentación de Fuente Primaria comparten el tamaño de letra. En pantallas estrechas el contenido se apila.
 
 ## Aisenstein · Segunda pantalla de Contexto (02/12/2026)
 
