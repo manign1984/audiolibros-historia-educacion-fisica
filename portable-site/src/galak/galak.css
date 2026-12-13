@@ -169,3 +169,10 @@ body:has(.journey-header) .galak-journey #lectura.hb-material-reading {
     margin-block-start: 0;
   }
 }
+
+.galak-journey .source-interview {
+  background:#000;
+  color:#f5ede0;
+}
+.galak-journey .source-interview .journey-block-label,
+.galak-journey .source-interview a { color:#ebc08d; }

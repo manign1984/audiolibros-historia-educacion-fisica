@@ -1,0 +1,61 @@
+.source-interview {
+  display:grid;
+  align-items:center;
+  padding:clamp(36px,5vw,84px) 5vw;
+  box-sizing:border-box;
+  min-height:calc(100svh - var(--journey-header-height,80px));
+  scroll-margin-top:0;
+}
+.source-interview__inner {
+  width:min(100%,1440px);
+  min-width:0;
+  margin:auto;
+  display:grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr);
+  align-items:center;
+  gap:5vw;
+}
+.source-interview .journey-block-label {
+  margin:0 0 16px;
+  font:700 14px/1.4 'Archivo',sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.source-interview h2 {
+  margin:0 0 24px;
+  font:900 clamp(36px,4vw,68px)/1.02 'Archivo',sans-serif;
+  letter-spacing:-.05em;
+  text-wrap:balance;
+  color:white;
+}
+.source-interview p:not(.journey-block-label) {
+  margin:1em 0 0;
+  font:500 var(--interview-intro-size,clamp(15px,1.18vw,18px))/1.5 'Archivo',sans-serif;
+}
+.source-interview figure { margin:0; min-width:0; }
+.source-interview iframe {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  background:#07151f;
+  box-shadow:0 12px 30px #001e3730;
+}
+.source-interview figcaption {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0 20px;
+  margin-top:14px;
+  font:600 15px/1.4 'Archivo',sans-serif;
+}
+.source-interview figcaption span { flex:1 1 260px; }
+.source-interview a { display:inline-flex; align-items:center; gap:4px; min-height:44px; color:inherit; text-decoration:underline; text-underline-offset:4px; }
+.source-interview :focus-visible { outline-color:white; }
+@media(max-width:900px) {
+  .source-interview__inner { grid-template-columns:100%; max-width:720px; gap:28px; }
+}
+@media(max-width:640px) {
+  .source-interview { --interview-intro-size:16px; }
+}

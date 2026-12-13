@@ -234,60 +234,8 @@ body:has(.journey-header) .melano-page #lectura.hb-material-reading { --material
   color: var(--ml-ink);
 }
 
-.melano-interview {
-  display:grid;
-  align-items:center;
-  padding:clamp(36px,5vw,84px) 5vw;
+.melano-page .source-interview {
+  --interview-intro-size:var(--ml-intro-size);
   background:#1f89b9;
   color:#021321;
-}
-.melano-interview__inner {
-  width:min(100%,1440px);
-  min-width:0;
-  margin:auto;
-  display:grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr);
-  align-items:center;
-  gap:5vw;
-}
-.melano-interview .journey-block-label {
-  margin:0 0 16px;
-  font:700 14px/1.4 'Archivo',sans-serif;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.melano-interview h2 {
-  margin:0 0 24px;
-  font:900 clamp(36px,4vw,68px)/1.02 'Archivo',sans-serif;
-  letter-spacing:-.05em;
-  text-wrap:balance;
-  color:white;
-}
-.melano-interview p:not(.journey-block-label) {
-  margin:1em 0 0;
-  font:500 var(--ml-intro-size)/1.5 'Archivo',sans-serif;
-}
-.melano-interview figure { margin:0; min-width:0; }
-.melano-interview iframe {
-  display:block;
-  width:100%;
-  aspect-ratio:16/9;
-  border:0;
-  background:#07151f;
-  box-shadow:0 12px 30px #001e3730;
-}
-.melano-interview figcaption {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:0 20px;
-  margin-top:14px;
-  font:600 15px/1.4 'Archivo',sans-serif;
-}
-.melano-interview figcaption span { flex:1 1 260px; }
-.melano-interview a { display:inline-flex; align-items:center; gap:4px; min-height:44px; color:inherit; text-decoration:underline; text-underline-offset:4px; }
-.melano-interview :focus-visible { outline-color:white; }
-@media(max-width:900px) {
-  .melano-interview__inner { grid-template-columns:100%; max-width:720px; gap:28px; }
 }

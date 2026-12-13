@@ -1,4 +1,5 @@
-import JourneyHeader, { useJourneyNavigation } from '../shared/JourneyHeader.jsx';
+import FuentePrimaria, { interviewSections } from '../shared/FuentePrimaria.jsx';
+import JourneyHeader, { JourneySections, useJourneyNavigation } from '../shared/JourneyHeader.jsx';
 import JourneyBlockLabel from '../shared/JourneyBlockLabel.jsx';
 import JourneyCredits from '../shared/JourneyCredits.jsx';
 import { AuthorBiography } from '../shared/CanonicalLayout.jsx';
@@ -13,6 +14,10 @@ const milestones = [
 ];
 
 export default function GalakApp() {
+  return <JourneySections.Provider value={interviewSections}><GalakJourney /></JourneySections.Provider>;
+}
+
+function GalakJourney() {
   const { active, progress } = useJourneyNavigation();
 
   return (
@@ -61,6 +66,12 @@ export default function GalakApp() {
             <p className="galak-question">Al leer la carta de Pizzurno de 1901 y el apartado sobre la autorización de 1909, ¿qué saberes y credenciales se invocan para justificar el derecho a enseñar?</p>
           </div>
         </section>
+
+        <FuentePrimaria
+          author="Eduardo Galak"
+          videoId="o8hfAkLY91Q"
+          caption="Los orígenes de la formación profesional en Educación Física en Argentina (1897–1909)"
+        />
 
         <section id="lectura" className="journey-reading hb-material-reading" aria-labelledby="journey-reading-title">
           <TextOnlyReader config={readerConfig} />
