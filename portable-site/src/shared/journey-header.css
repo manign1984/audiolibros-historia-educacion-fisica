@@ -41,7 +41,12 @@
 .journey-header .journey-header__separator { color:#a6aab8; }
 .journey-header .journey-header__title { color:#c6cad5; }
 .journey-header .journey-header__nav { display:flex; flex-wrap:nowrap; align-items:center; justify-content:flex-end; gap:0 12px; min-width:0; }
+.journey-header .journey-header__blocks { font-weight:700; color:#f5f5f8; }
+.journey-header .journey-header__number { font-variant-numeric:tabular-nums; color:#a6aab8; }
+.journey-header .journey-header__link:is([aria-current],:hover,:focus-visible) .journey-header__number { color:inherit; }
 .journey-header .journey-header__link {
+  gap:5px;
+  white-space:nowrap;
   position:relative;
   display:inline-flex;
   align-items:center;
@@ -63,6 +68,11 @@
 .journey-header .journey-header__progress > span { display:block; height:100%; background:#c2f973; }
 html:has(.journey-header) { --journey-header-surface:#0c0e15; --journey-header-height:80px; scroll-padding-top:calc(var(--journey-header-height,80px) + 16px); }
 body:has(.journey-header) :is(#inicio,#autor,#contexto,#lectura,#creditos) { scroll-margin-top:0; }
+@media(min-width:1024px) and (max-width:1199px) {
+  .journey-header .journey-header__inner { gap:16px; padding-inline:18px; }
+  .journey-header .journey-header__nav { gap:4px; }
+  .journey-header .journey-header__link { padding-inline:6px; }
+}
 @media(max-width:1023.98px) {
   html:has(.journey-header) { --journey-header-height:112px; }
   .journey-header { min-height:112px; }
@@ -70,16 +80,26 @@ body:has(.journey-header) :is(#inicio,#autor,#contexto,#lectura,#creditos) { scr
   .journey-header .journey-header__library { min-height:54px; }
   .journey-header .journey-header__identity { justify-self:end; }
   .journey-header .journey-header__separator, .journey-header .journey-header__title { display:none; }
-  .journey-header .journey-header__nav { grid-column:1/-1; justify-content:space-between; gap:0 2px; min-height:56px; }
+  .journey-header .journey-header__nav { grid-column:1/-1; font-size:13px; justify-content:space-between; gap:0 2px; min-height:56px; }
   .journey-header .journey-header__link { padding-inline:4px; font-size:13px; }
   .journey-header .journey-header__link[aria-current]::after { right:4px; left:4px; }
 }
-/* En celulares muy estrechos se reduce el espacio entre opciones, sin ocultarlas. */
-@media(max-width:420px) {
-  .journey-header .journey-header__inner {padding-inline:10px;}
-  .journey-header .journey-header__nav {gap:0;}
-  .journey-header .journey-header__link {padding-inline:2px;font-size:12px;white-space:nowrap;}
-  .journey-header .journey-header__link[aria-current]::after {left:2px;right:2px;}
+@media(max-width:620px) {
+  .journey-header .journey-header__inner { padding-inline:10px; }
+  .journey-header .journey-header__library { min-height:44px; }
+  .journey-header .journey-header__nav {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;
+    text-align:center;
+  }
+  /* Con cinco destinos, el rótulo ocupa la primera de las seis celdas. */
+  .journey-header__nav:has(> :nth-child(7)) .journey-header__blocks { grid-column:1/-1; }
+  .journey-header .journey-header__link { white-space:normal; padding:4px 2px; gap:4px; }
+  .journey-header .journey-header__link[aria-current]::after { left:4px; right:4px; }
+}
+@media(max-width:360px) {
+  .journey-header .journey-header__nav, .journey-header .journey-header__link { font-size:12px; }
 }
 @media(max-width:900px) {
   #root:has(> .journey-header) > main { padding-top:var(--journey-header-height,112px); }
