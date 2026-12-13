@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import '@fontsource/archivo/latin-600.css';
 import '@fontsource/archivo/latin-700.css';
@@ -14,7 +14,10 @@ export const JOURNEY_SECTIONS = [
   ['creditos', 'Créditos'],
 ];
 
+export const JourneySections = createContext(JOURNEY_SECTIONS);
+
 export function useJourneyNavigation() {
+  const sections = useContext(JourneySections);
   const [state, setState] = useState({ active: 'inicio', progress: 0 });
   useEffect(() => {
     let frame;
@@ -27,7 +30,7 @@ export function useJourneyNavigation() {
         const readingLine = (header?.getBoundingClientRect().bottom || 80) + 24;
         const maximum = document.documentElement.scrollHeight - window.innerHeight;
         let active = 'inicio';
-        for (const [id] of JOURNEY_SECTIONS) {
+        for (const [id] of sections) {
           if (document.getElementById(id)?.getBoundingClientRect().top <= readingLine) active = id;
         }
         if (window.scrollY > 0 && maximum - window.scrollY <= 2) active = 'creditos';
@@ -50,11 +53,12 @@ export function useJourneyNavigation() {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, []);
+  }, [sections]);
   return state;
 }
 
 export default function JourneyHeader({ author, title, active, progress }) {
+  const sections = useContext(JourneySections);
   const header = useRef(null);
   useEffect(() => {
     const root = document.documentElement;
@@ -81,7 +85,7 @@ export default function JourneyHeader({ author, title, active, progress }) {
         <span className="journey-header__title">{title}</span>
       </div>
       <nav className="journey-header__nav" aria-label="Secciones del recorrido">
-        {JOURNEY_SECTIONS.map(([id, label]) => <a className="journey-header__link" key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
+        {sections.map(([id, label]) => <a className="journey-header__link" key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
       </nav>
     </div>
     <div className="journey-header__progress" role="progressbar" aria-label="Progreso del recorrido" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>

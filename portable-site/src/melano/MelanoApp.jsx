@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, BookOpenText, FileText, Quote, Layers3 } from 'lucide-react';
-import JourneyHeader, { useJourneyNavigation } from '../shared/JourneyHeader.jsx';
+import JourneyHeader, { JOURNEY_SECTIONS, JourneySections, useJourneyNavigation } from '../shared/JourneyHeader.jsx';
 import JourneyBlockLabel from '../shared/JourneyBlockLabel.jsx';
 import JourneyCredits from '../shared/JourneyCredits.jsx';
 import { AuthorBiography } from '../shared/CanonicalLayout.jsx';
@@ -165,7 +165,42 @@ function migrateMelanoTextReaderState(data) {
   }
 }
 
+function FuentePrimaria() {
+  return <section id="fuente-primaria" className="melano-screen melano-interview" aria-labelledby="melano-interview-title">
+    <div className="melano-interview__inner">
+      <div>
+        <JourneyBlockLabel sectionId="fuente-primaria" />
+        <h2 id="melano-interview-title">Entrevista a Ignacio Melano</h2>
+        <p>¿Cómo se escribe la historia de la Educación Física? En <em>Fuente Primaria</em>, quienes escribieron los textos de la biblioteca cuentan qué preguntas guiaron sus investigaciones y cómo interpretaron las fuentes.</p>
+        <p>La serie, producida en el marco de +TEC junto con CEPREA UNAHUR, acompaña la lectura y la escucha de la bibliografía de la materia.</p>
+      </div>
+      <figure>
+        <iframe
+          title="Fuente Primaria con Ignacio Melano sobre la reapertura del INEF General Belgrano en los años setenta"
+          src="https://www.youtube-nocookie.com/embed/dUP1KbnAdQg"
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+        <figcaption>
+          <span>La reapertura del INEF General Belgrano en los años setenta</span>
+          <a href="https://www.youtube.com/watch?v=dUP1KbnAdQg" target="_blank" rel="noopener noreferrer">Ver en YouTube <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>;
+}
+
+const melanoSections = JOURNEY_SECTIONS.flatMap(section =>
+  section[0] === 'contexto' ? [section, ['fuente-primaria', 'Fuente Primaria']] : [section]
+);
+
 export default function MelanoApp() {
+  return <JourneySections.Provider value={melanoSections}><MelanoJourney /></JourneySections.Provider>;
+}
+
+function MelanoJourney() {
   const { active, progress } = useJourneyNavigation();
   const [toast, setToast] = useState('');
   const [readerData, setReaderData] = useState(null);
@@ -203,6 +238,7 @@ export default function MelanoApp() {
       <Inicio />
       <Autor />
       <Contexto />
+      <FuentePrimaria />
       <section id="lectura" className="melano-screen melano-reading hb-material-reading" aria-labelledby="journey-reading-title">
         {readerData
           ? <IntegratedReader
