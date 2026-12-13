@@ -3,19 +3,18 @@ import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { events } from './historyEvents.js';
 
 const years = [...new Set(events.map(item => item.year))];
-const asset = url => url.startsWith('/assets/') ? import.meta.env.BASE_URL + url.slice(1) : url;
 const filePage = file => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replaceAll(' ', '_'));
 
 function ArchiveImage({ item }) {
   const [attempt, setAttempt] = useState(0);
-  const sources = [...new Set([item.preview, asset(item.image),
+  const sources = [...new Set([item.preview, item.image,
     item.file && 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(item.file) + '?width=960'
   ].filter(Boolean))];
   return <figure>
     <div className="oh-frame">
       {sources[attempt] ? <img src={sources[attempt]} alt={item.imageAlt} referrerPolicy="no-referrer"
         onError={() => setAttempt(value => value + 1)} /> :
-        <a href={item.file ? filePage(item.file) : asset(item.sourceUrl)} target="_blank" rel="noreferrer">Abrir imagen en el archivo ↗</a>}
+        <a href={item.file ? filePage(item.file) : item.sourceUrl} target="_blank" rel="noreferrer">Abrir imagen en el archivo ↗</a>}
     </div>
     <figcaption>{item.imageCaption}
       <small>{item.file ? <a href={filePage(item.file)} target="_blank" rel="noreferrer">{item.imageCredit} ↗</a> : item.imageCredit}</small>
@@ -75,7 +74,7 @@ export default function HistoricalContextCarousel() {
         <h3>{item.title}</h3>
         <p>{item.text}</p>
         {item.evidence && <p className="oh-note">{item.evidence}</p>}
-        {item.sourceUrl && <a href={asset(item.sourceUrl)} target="_blank" rel="noreferrer">{item.sourceLabel} <ExternalLink size={14} aria-hidden="true" /></a>}
+        {item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.sourceLabel} <ExternalLink size={14} aria-hidden="true" /></a>}
       </div>
     </article>
   </div>;
