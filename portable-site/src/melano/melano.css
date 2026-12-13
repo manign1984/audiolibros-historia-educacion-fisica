@@ -291,8 +291,3 @@ body:has(.journey-header) .melano-page #lectura.hb-material-reading { --material
 @media(max-width:900px) {
   .melano-interview__inner { grid-template-columns:100%; max-width:720px; gap:28px; }
 }
-@media(max-width:540px) {
-  .melano-page .journey-header__nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
-  .melano-page .journey-header__link { white-space:normal; text-align:center; }
-  .melano-page .journey-header__library { min-height:44px; }
-}

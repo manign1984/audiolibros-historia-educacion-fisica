@@ -16,6 +16,10 @@ export const JOURNEY_SECTIONS = [
 
 export const JourneySections = createContext(JOURNEY_SECTIONS);
 
+export function journeyNumber(index) {
+  return String(index + 1).padStart(2, '0');
+}
+
 export function useJourneyNavigation() {
   const sections = useContext(JourneySections);
   const [state, setState] = useState({ active: 'inicio', progress: 0 });
@@ -85,7 +89,13 @@ export default function JourneyHeader({ author, title, active, progress }) {
         <span className="journey-header__title">{title}</span>
       </div>
       <nav className="journey-header__nav" aria-label="Secciones del recorrido">
-        {sections.map(([id, label]) => <a className="journey-header__link" key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
+        <span className="journey-header__blocks">Bloques:</span>
+        {sections.map(([id, label], index) => (
+          <a className="journey-header__link" key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
+            <span className="journey-header__number">{journeyNumber(index)}</span>{' '}
+            <span>{label}</span>
+          </a>
+        ))}
       </nav>
     </div>
     <div className="journey-header__progress" role="progressbar" aria-label="Progreso del recorrido" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
