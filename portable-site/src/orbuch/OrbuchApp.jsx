@@ -1,124 +1,13 @@
-import { useEffect, useState } from 'react';
-import {
-  ArrowLeft,
-  BookOpen,
-  Building2,
-  ExternalLink,
-  Landmark,
-  School,
-} from 'lucide-react';
+import HistoricalContextCarousel from './HistoricalContextCarousel.jsx';
+import FuentePrimaria, { interviewSections } from '../shared/FuentePrimaria.jsx';
 import IntegratedReader from '../IntegratedReader.jsx';
 import CanonicalReadingEntry from '../shared/CanonicalReadingEntry.jsx';
 import { AuthorBiography, PineauLayoutReference } from '../shared/CanonicalLayout.jsx';
-import JourneyHeader, { useJourneyNavigation } from '../shared/JourneyHeader.jsx';
+import JourneyHeader, { JourneySections, useJourneyNavigation } from '../shared/JourneyHeader.jsx';
 import JourneyBlockLabel from '../shared/JourneyBlockLabel.jsx';
 import JourneyCredits from '../shared/JourneyCredits.jsx';
 import { orbuchReaderConfig } from '../readerConfigs.js';
 import { orbuchReadingDocument } from './orbuchReadingDocument.js';
-
-const CONTEXT_EVENTS = [
-  {
-    year: '1936–1938',
-    tag: 'Continuidad',
-    title: 'Organismos antes del peronismo',
-    text: 'Distintas agencias estatales ya buscaban regular la cultura física. Orbuch parte de esas continuidades para evitar una historia con un comienzo absoluto en 1946.',
-  },
-  {
-    year: '1946–1947',
-    tag: 'Tensión',
-    title: 'Tres proyectos en disputa',
-    text: 'Las propuestas legislativas combinaron perspectivas militares, sanitarias y educativas. La coalición oficialista no actuó como un bloque homogéneo.',
-  },
-  {
-    year: '6 NOV 1947',
-    tag: 'Institución',
-    title: 'Consejo Nacional de Educación Física',
-    text: 'El decreto 34.817 creó el Consejo bajo la órbita del Ministerio de Guerra y amplió la escala nacional de las políticas de educación corporal.',
-  },
-  {
-    year: '1949',
-    tag: 'Aula',
-    title: 'El cuerpo entra en cada clase',
-    text: 'Gimnasia compensatoria en el aula propuso hasta tres minutos de ejercicios por hora escolar, bajo la conducción del maestro de grado.',
-  },
-  {
-    year: '1950',
-    tag: 'Oficina',
-    title: 'El cuerpo entra en la oficina',
-    text: 'Gimnasia de oficinas llevó la intervención al tiempo de trabajo con pausas de cinco a diez minutos, líderes internos y adhesión voluntaria.',
-  },
-];
-
-const DOSSIERS = [
-  {
-    id: 'aula',
-    label: 'Expediente A · 1949',
-    title: 'Gimnasia compensatoria en el aula',
-    count: '10.000 ejemplares',
-    icon: School,
-    cover: '/assets/orbuch-gimnasia-compensatoria-portada.png',
-    coverAlt: 'Portada original del cuadernillo Gimnasia compensatoria en el aula, de 1949',
-    facts: [
-      ['Institución', 'Consejo Nacional de Educación Física'],
-      ['Autor atribuido', 'Alejandro Amavet'],
-      ['Destinatarios', 'Alumnado de 2.º a 6.º grado y maestros'],
-      ['Propuesta', 'Hasta tres minutos en cada hora escolar'],
-    ],
-    images: [
-      {
-        src: '/assets/orbuch-aula-generalidades.jpg',
-        alt: 'Doble página del folleto de 1949 con estudiantes ejercitándose en el aula',
-        caption: 'Escuelas reconocidas funcionaban como legitimación visual de la propuesta.',
-      },
-      {
-        src: '/assets/orbuch-aula-plan-ejercicios.jpg',
-        alt: 'Indicaciones y dibujos de gimnasia compensatoria junto al pupitre',
-        caption: 'El plan traducía la política en posturas, ritmos e instrucciones para el maestro.',
-      },
-    ],
-    pdf: '/assets/orbuch-gimnasia-compensatoria-1949.pdf',
-  },
-  {
-    id: 'oficina',
-    label: 'Expediente B · 1950',
-    title: 'Gimnasia de oficinas',
-    count: '5.000 ejemplares',
-    icon: Building2,
-    cover: '/assets/orbuch-gimnasia-oficinas-portada.png',
-    coverAlt: 'Portada original del cuadernillo Gimnasia de oficinas, de 1950',
-    facts: [
-      ['Institución', 'Consejo Nacional de Educación Física'],
-      ['Marco', 'Derecho constitucional a preservar la salud'],
-      ['Destinatarios', 'Empleados, empleadores y líderes de oficina'],
-      ['Propuesta', 'Entre cinco y diez minutos durante la fatiga'],
-    ],
-    images: [
-      {
-        src: '/assets/orbuch-oficina-derecho-salud.jpg',
-        alt: 'Página sobre el derecho a la preservación de la salud en el folleto de 1950',
-        caption: 'La apertura vinculaba salud física y moral con las condiciones de trabajo.',
-      },
-      {
-        src: '/assets/orbuch-oficina-plan-ejercicios.jpg',
-        alt: 'Fotografía de oficinistas y plan guía de ejercicios junto al escritorio',
-        caption: 'La práctica se presentaba como una pausa posible sin abandonar el puesto.',
-      },
-    ],
-    pdf: '/assets/orbuch-gimnasia-oficinas-1950.pdf',
-  },
-];
-
-function SectionHeader({ sectionId, title, text }) {
-  return (
-    <header className="orbuch-section-heading journey-section-heading">
-      <div>
-        <JourneyBlockLabel sectionId={sectionId} />
-        <h2>{title}</h2>
-        {text && <div className="orbuch-section-intro">{text}</div>}
-      </div>
-    </header>
-  );
-}
 
 function Hero() {
   return (
@@ -175,15 +64,6 @@ function Hero() {
   );
 }
 
-function ContinueLink({ href, children }) {
-  return (
-    <a className="orbuch-continue-link" href={href}>
-      {children}
-      <svg aria-hidden="true" viewBox="0 0 42 20"><path d="M1 10h38M31 2l8 8-8 8" /></svg>
-    </a>
-  );
-}
-
 function AuthorSection() {
   return <section id="autor" className="orbuch-author orbuch-section">
     <AuthorBiography name="Iván Pablo Orbuch" initial="I" role="Historiador de la educación · Doctor en Educación"
@@ -192,102 +72,6 @@ function AuthorSection() {
       credit="Fotografía: Universidad Nacional de Hurlingham (UNAHUR), 2020."
       biographyUrl="https://aulaabierta.unahur.edu.ar/index.php/2020/01/08/investigacion-sub-40-ivan-orbuch/" />
   </section>;
-}
-
-function Dossier({ source }) {
-  const Icon = source.icon;
-  return (
-    <article className={`orbuch-dossier orbuch-dossier--${source.id}`}>
-      <header>
-        <div><p>{source.label}</p><h3>{source.title}</h3></div>
-        <span>{source.count}</span>
-      </header>
-      <div className="orbuch-dossier__lead">
-        <figure><img src={source.cover} alt={source.coverAlt} /></figure>
-        <dl>
-          {source.facts.map(([term, description]) => (
-            <div key={term}><dt>{term}</dt><dd>{description}</dd></div>
-          ))}
-        </dl>
-      </div>
-      <div className="orbuch-dossier__gallery">
-        {source.images.map((image) => (
-          <figure key={image.src}>
-            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
-            <figcaption>{image.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <a className="orbuch-document-link" href={source.pdf} target="_blank" rel="noreferrer">
-        <Icon size={18} /> Abrir PDF completo <ExternalLink size={14} />
-      </a>
-    </article>
-  );
-}
-
-function ContextSection() {
-  return (
-    <section id="contexto" aria-label="Contexto histórico" className="orbuch-context orbuch-section">
-      <div className="orbuch-shell">
-        <SectionHeader
-          sectionId="contexto"
-          title="Un Estado que busca ampliar su radio de acción"
-          text="La pregunta, la cronología y las fuentes primarias reúnen los elementos necesarios para comprender la aparición de ambos cuadernillos y las tensiones que los atraviesan."
-        />
-        <div className="orbuch-context__problem">
-          <div className="orbuch-question-card">
-            <span>Pregunta que organiza el recorrido</span>
-            <p>¿Cómo intentó el Consejo Nacional de Educación Física extender la educación corporal desde la escuela hacia otros espacios cotidianos, y qué revela esa expansión sobre el Estado peronista?</p>
-          </div>
-          <aside className="orbuch-reading-warning">
-            <strong>No busques una historia de éxito lineal.</strong>
-            <p>Los cuadernillos permiten conocer lo que se quiso prescribir. Para comprender qué ocurrió al implementarlo hay que leer también las resistencias, negociaciones y límites reconstruidos por Iván Orbuch.</p>
-          </aside>
-        </div>
-        <ol className="orbuch-timeline" aria-label="Cronología selectiva de 1936 a 1950">
-          {CONTEXT_EVENTS.map((event) => (
-            <li key={event.year}>
-              <div className="orbuch-timeline__date">
-                <time>{event.year}</time>
-                <small>{event.tag}</small>
-              </div>
-              <div className="orbuch-timeline__content">
-                <h3>{event.title}</h3>
-                <p>{event.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div className="orbuch-context__statement">
-          <Landmark size={30} aria-hidden="true" />
-          <div>
-            <p>Advertencia historiográfica</p>
-            <strong>El primer peronismo no fue un bloque homogéneo.</strong>
-            <span>La creación del Consejo bajo dependencia castrense resolvió institucionalmente una disputa, pero no eliminó la coexistencia de lenguajes sanitarios, pedagógicos, productivos y disciplinarios.</span>
-          </div>
-        </div>
-        <div className="orbuch-context__subheading">
-          <p>Claves de lectura</p>
-          <h3>Cuatro movimientos del argumento</h3>
-        </div>
-        <div className="orbuch-argument-map">
-          <article><span>01</span><h3>Antecedentes</h3><p>Reconstruye organismos y proyectos previos para evitar pensar 1946 como un comienzo absoluto.</p></article>
-          <article><span>02</span><h3>Escala estatal</h3><p>Señala una ruptura en la masividad, la centralización y la voluntad de alcanzar todo el territorio.</p></article>
-          <article><span>03</span><h3>Dos experiencias</h3><p>Analiza los cuadernillos para el aula y la oficina como estrategias emparentadas, pero no idénticas.</p></article>
-          <article><span>04</span><h3>Prescripción y práctica</h3><p>La insistencia persuasiva de las fuentes se interpreta como indicio de resistencias y límites.</p></article>
-        </div>
-        <div className="orbuch-context__subheading orbuch-context__subheading--archive">
-          <p>Archivo comparado</p>
-          <h3>Dos documentos, una expansión y diferentes mediaciones</h3>
-          <span>Cada expediente reúne el cuadernillo original, una selección visual y las claves analíticas reconstruidas por el texto de Orbuch.</span>
-        </div>
-        <div className="orbuch-dossiers">
-          {DOSSIERS.map((source) => <Dossier key={source.id} source={source} />)}
-        </div>
-        <ContinueLink href="#lectura">Preparar la lectura</ContinueLink>
-      </div>
-    </section>
-  );
 }
 
 function ReadingSection() {
@@ -299,6 +83,10 @@ function ReadingSection() {
 }
 
 export default function OrbuchApp() {
+  return <JourneySections.Provider value={interviewSections}><OrbuchJourney /></JourneySections.Provider>;
+}
+
+function OrbuchJourney() {
   const { active, progress } = useJourneyNavigation();
 
   return (
@@ -308,7 +96,15 @@ export default function OrbuchApp() {
       <main>
         <Hero />
         <AuthorSection />
-        <ContextSection />
+        <section id="contexto" className="orbuch-chronology" aria-labelledby="orbuch-history-title">
+          <JourneyBlockLabel sectionId="contexto" />
+          <HistoricalContextCarousel />
+        </section>
+        <FuentePrimaria
+          author="Iván Orbuch"
+          videoId="JS3K7wDm0mg"
+          caption="La educación del cuerpo en el aula y en la oficina durante el primer peronismo"
+        />
         <ReadingSection />
       </main>
       <JourneyCredits workId="orbuch" />

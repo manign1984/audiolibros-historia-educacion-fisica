@@ -122,16 +122,26 @@ const sharedReadingEntry = await text('src/shared/JourneyReadingEntry.jsx');
 for (const sectionId of ['inicio', 'autor', 'contexto', 'lectura', 'creditos']) {
   assert.match(sectionId === 'creditos' ? sharedCredits : orbuchApp, new RegExp(`id="${sectionId}"`), `Falta la sección ${sectionId}.`);
 }
-assert.doesNotMatch(orbuchApp, /id="(?:problema|archivo)"/, 'Orbuch debe tener exactamente los cinco bloques solicitados.');
+assert.doesNotMatch(orbuchApp, /id="(?:problema|archivo)"/, 'Problema y Archivo no deben agregarse como bloques.');
 for (const fidelityMarker of [
-  'Pregunta que organiza el recorrido',
+  '<HistoricalContextCarousel />',
   'Dos expedientes históricos',
-  'Cuatro movimientos del argumento',
+  'videoId="JS3K7wDm0mg"',
   'Subtítulos SRT',
-  'Prescripción',
+  'value={interviewSections}',
 ]) {
   assert.ok((orbuchApp + sharedReadingEntry).includes(fidelityMarker), `Debe conservarse la pieza editorial “${fidelityMarker}”.`);
 }
+const { events } = await import('../src/orbuch/historyEvents.js');
+assert.equal(events.length, 17);
+assert.equal(new Set(events.map(item => item.id)).size, events.length);
+for (const [index, item] of events.entries()) {
+  assert.match(item.year, /^\d{4}$/);
+  if (index) assert.ok(item.year >= events[index - 1].year);
+  assert.ok(item.image && item.imageAlt && item.imageCaption && item.imageCredit);
+  if (item.image.startsWith('/assets/')) await access(resolve(root, 'public' + item.image));
+}
+assert.doesNotMatch(orbuchApp, /orbuch-dossiers|orbuch-argument-map|orbuch-context__problem/);
 for (const authorMarker of [
   'orbuch-ivan-orbuch.webp',
   'Retrato de Iván Pablo Orbuch',

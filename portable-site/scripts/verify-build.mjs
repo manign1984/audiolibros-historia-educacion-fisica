@@ -241,7 +241,9 @@ assert.ok(allJavaScript.includes('orbuch-educar-cuerpo-reader-notes-v1'));
 assert.ok(allJavaScript.includes('El resaltado y el desplazamiento acompañan el momento real del audio.'));
 assert.ok(allJavaScript.includes('.75,.9,1,1.1,1.25,1.5,2'), 'El bundle compartido debe incluir 0,9× y 1,1×.');
 for (const restoredOrbuchMarker of [
-  'Pregunta que organiza el recorrido',
+  'JS3K7wDm0mg',
+  'orbuch-history-title',
+  'El Maracanazo',
   'Dos expedientes históricos',
   'Subtítulos SRT',
   'Ver biografía académica',
@@ -250,6 +252,9 @@ for (const restoredOrbuchMarker of [
 }
 
 for (const removedSection of [
+  'Pregunta que organiza el recorrido',
+  'Cuatro movimientos del argumento',
+  'orbuch-dossiers',
   'La brújula del texto',
   'Ejercicios de calentamiento',
   'Conciencia histórica',
