@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, BookOpenText, FileText, Quote, Layers3 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileText, Quote } from 'lucide-react';
 import JourneyHeader, { JOURNEY_SECTIONS, JourneySections, useJourneyNavigation } from '../shared/JourneyHeader.jsx';
 import JourneyBlockLabel from '../shared/JourneyBlockLabel.jsx';
 import JourneyCredits from '../shared/JourneyCredits.jsx';
@@ -18,9 +18,9 @@ const CHAPTER_URL = 'https://drive.google.com/file/d/11kPIjFdMMIAwgfiukL0VenWDql
 const BIO = 'Ignacio Emmanuel Melano es profesor y licenciado en Educación Física y magíster en Ciencias Sociales y Humanidades por la Universidad Nacional de Quilmes. Su producción académica aborda la historia de la formación de profesores, las culturas escolares y las relaciones entre educación, política y poder. Ha investigado especialmente la trayectoria del Instituto Nacional de Educación Física General Belgrano y sus transformaciones durante la última dictadura y la recuperación democrática.';
 
 const stages = [
-  { year: '1967', name: 'El traslado', body: 'El curso de varones del INEF General Belgrano se trasladó a la Capital Federal. La residencia de becarios en San Fernando continuó hasta 1972.' },
+  { year: '1967', name: 'El traslado', body: 'El curso de varones pasó a la Capital Federal. La residencia de becarios siguió en San Fernando hasta 1972.' },
   { year: '1977', name: 'El regreso', body: 'La Resolución 543/77 autorizó que divisiones del INEF Buenos Aires funcionaran en San Fernando como anexo.' },
-  { year: '1981', name: 'La recreación', body: 'Una resolución ministerial restituyó formalmente el Instituto Nacional de Educación Física General Manuel Belgrano.' },
+  { year: '1981', name: 'La recreación', body: 'Una resolución ministerial restituyó formalmente el INEF General Manuel Belgrano.' },
 ];
 
 const groups = [
@@ -68,64 +68,35 @@ function Autor() {
 }
 
 function Contexto() {
-  return <section id="contexto" className="melano-contexto" aria-label="Coordenadas históricas y lectura de fuentes">
-    <div className="melano-screen melano-context-screen melano-context-one">
-      <div className="melano-container melano-context-inner">
-        <div className="melano-context-top">
-          <JourneyBlockLabel sectionId="contexto" />
-          <span>01 / 02 · Coordenadas históricas</span>
-        </div>
-        <div className="melano-context-heading">
-          <p className="melano-eyebrow">Una institución, tres momentos diferentes</p>
-          <h2>¿Qué significó <em>volver</em> a San Fernando?</h2>
-          <p>El regreso al antiguo predio no fue un simple movimiento de estudiantes. Para comprenderlo hay que distinguir los cambios administrativos de las tradiciones y las redes de poder.</p>
-        </div>
-        <div className="melano-stages">
-          {stages.map((stage, index) => <article key={stage.year} className="melano-stage">
-            <div className="melano-stage__head"><span>{stage.year}</span><small>0{index + 1}</small></div>
-            <h3>{stage.name}</h3>
-            <p>{stage.body}</p>
-          </article>)}
-        </div>
-        <div className="melano-groups" aria-label="Tres denominaciones presentes en el capítulo">
-          {groups.map(group => <div key={group.name}><strong>{group.name}</strong><span>{group.desc}</span></div>)}
-        </div>
-        <p className="melano-question">¿Por qué el regreso no puede explicarse únicamente como una decisión administrativa?</p>
+  return <section id="contexto" className="melano-screen melano-contexto" aria-labelledby="melano-context-title">
+    <div className="melano-container melano-context-inner">
+      <div className="melano-context-heading">
+        <JourneyBlockLabel sectionId="contexto" />
+        <h2 id="melano-context-title">¿Qué significó <em>volver</em> a San Fernando?</h2>
+        <p>El documento administrativo señala qué se autorizó. Un testimonio de época permite aproximarnos a cómo algunos protagonistas recordaban y justificaban el retorno.</p>
       </div>
-    </div>
-    <div className="melano-screen melano-context-screen melano-context-two">
-      <div className="melano-container melano-context-inner">
-        <div className="melano-context-top">
-          <JourneyBlockLabel sectionId="contexto" />
-          <span>02 / 02 · Interrogar las fuentes</span>
-        </div>
-        <div className="melano-context-heading">
-          <p className="melano-eyebrow">Dos registros sobre un mismo proceso</p>
-          <h2>Dos fuentes, <em>una reapertura</em></h2>
-          <p>El documento administrativo señala qué se autorizó. Un testimonio de época permite aproximarnos a cómo algunos protagonistas recordaban y justificaban el retorno.</p>
-        </div>
-        <div className="melano-sources">
-          <article className="melano-source-card">
-            <div className="melano-source-card__head"><FileText size={22} aria-hidden="true"/><span>Documento estatal · 1977</span></div>
-            <p className="melano-source-card__number">543/77</p>
-            <h3>La resolución ministerial</h3>
-            <p>El 11 de abril de 1977 se autorizó el funcionamiento de divisiones del INEF Buenos Aires en las instalaciones del Centro Nacional de Educación Física N.º 13, en San Fernando.</p>
-            <a href={RESOLUTION_URL} target="_blank" rel="noreferrer">Consultar documento original <ArrowUpRight size={16} aria-hidden="true"/></a>
-          </article>
-          <article className="melano-source-card melano-source-card--quote">
-            <div className="melano-source-card__head"><Quote size={22} aria-hidden="true"/><span>Testimonio · 1978</span></div>
-            <blockquote>«¡No volvemos a un lugar, volvemos a un espíritu!»</blockquote>
-            <h3>Juan Carlos Cutrera</h3>
-            <p>Fragmento de la entrevista publicada en <em>En Movimiento</em> y reproducida en el capítulo de Melano. Expresa una memoria institucional situada, no una descripción neutral de los hechos.</p>
-            <a href={CHAPTER_URL} target="_blank" rel="noreferrer">Consultar capítulo, pág. 146 <ArrowUpRight size={16} aria-hidden="true"/></a>
-          </article>
-        </div>
-        <div className="melano-reading-key">
-          <div><Layers3 size={23} aria-hidden="true"/><strong>Documento, testimonio e interpretación</strong></div>
-          <p>Una autorización no demuestra por sí sola que se haya reconstruido la antigua cultura escolar. Esa relación es una pregunta histórica que el autor investiga a partir de varias fuentes.</p>
-        </div>
-        <p className="melano-question">¿Qué diferencia hay entre autorizar una institución y reconstruir su identidad?</p>
+      <div className="melano-stages">
+        {stages.map(stage => <article key={stage.year} className="melano-stage">
+          <h3><span>{stage.year}</span> {stage.name}</h3>
+          <p>{stage.body}</p>
+        </article>)}
       </div>
+      <div className="melano-groups" aria-label="Tres denominaciones presentes en el capítulo">
+        {groups.map(group => <div key={group.name}><strong>{group.name}</strong><span>{group.desc}</span></div>)}
+      </div>
+      <div className="melano-sources">
+        <a href={RESOLUTION_URL} target="_blank" rel="noreferrer">
+          <FileText size={23} aria-hidden="true" />
+          <span><strong>Resolución ministerial 543/77</strong>11 de abril de 1977 · Consultar documento original</span>
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+        <a href={CHAPTER_URL} target="_blank" rel="noreferrer">
+          <Quote size={23} aria-hidden="true" />
+          <span><strong>«¡No volvemos a un lugar, volvemos a un espíritu!»</strong>Juan Carlos Cutrera en <em>En Movimiento</em>, 1978 · Ver capítulo, pág. 146</span>
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+      <p className="melano-question">¿Qué diferencia hay entre autorizar la reapertura de una institución y reconstruir su identidad?</p>
     </div>
   </section>;
 }

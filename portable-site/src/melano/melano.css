@@ -1,5 +1,6 @@
 /* Paleta del distintivo del INEF General Belgrano y variantes de contraste. */
 .melano-page {
+  --ml-intro-size: clamp(15px, 1.18vw, 18px);
   --ml-ink: #141d11;
   --ml-green: #205622;
   --ml-blue: #5298b4;
@@ -115,26 +116,17 @@ body:has(.journey-header) #inicio.melano-hero {
 .melano-page .melano-author .canonical-author-link { color:var(--ml-paper); }
 .melano-page .melano-author :focus-visible { outline-color:#b9e2ef; }
 
-.melano-context-screen { display:flex; align-items:center; padding:clamp(28px,4svh,48px) 0; }
-.melano-context-inner { display:flex; flex-direction:column; justify-content:space-between; gap:clamp(18px,2.2svh,25px); }
-.melano-context-one { background: var(--ml-paper); color: var(--ml-ink); }
-.melano-context-two { background: var(--ml-sky); color: var(--ml-ink); }
-.melano-context-top { display:flex; justify-content:space-between; gap:20px; align-items:center; }
-.melano-context-top span { font:700 11px/1.4 'Archivo',sans-serif; color:var(--ml-muted); letter-spacing:.1em; text-transform:uppercase; }
-.melano-context-one .journey-block-label, .melano-context-two .journey-block-label { color:var(--ml-blue-ink); }
-.melano-context-heading { max-width:1030px; }
-.melano-context-heading .melano-eyebrow { color:var(--ml-green); }
+.melano-contexto { display:flex; align-items:center; padding-block:clamp(16px,3svh,40px); background:var(--ml-paper); }
+.melano-context-inner { display:grid; gap:clamp(14px,2.5svh,30px); }
 .melano-context-heading h2 { font:900 clamp(33px,3.75vw,57px)/1.1 'Archivo',sans-serif; letter-spacing:-.055em; margin:9px 0 13px; }
 .melano-context-heading h2 em { color:var(--ml-blue-ink); font-style:normal; }
-.melano-context-heading > p:last-child { max-width:890px; font-size:clamp(15px,1.18vw,18px); line-height:1.5; margin:0; }
+.melano-context-heading > p:last-child { max-width:1020px; font-size:var(--ml-intro-size); line-height:1.5; margin:0; }
 .melano-stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
-.melano-stage { min-width:0; padding:20px 21px 18px; border-top:6px solid var(--ml-blue-ink); background:#fff; box-shadow:0 10px 22px #141d1112; }
+.melano-stage { min-width:0; padding:clamp(12px,1.9svh,21px) 18px; border-top:6px solid var(--ml-blue-ink); background:#fff; box-shadow:0 10px 22px #141d1112; }
 .melano-stage:nth-child(2) { border-top-color:var(--ml-green); }
 .melano-stage:nth-child(3) { border-top-color:var(--ml-rust); }
-.melano-stage__head { display:flex; justify-content:space-between; align-items:start; gap:10px; }
-.melano-stage__head span { font:400 clamp(49px,5vw,75px)/.93 'Bebas Neue',sans-serif; color:var(--ml-ink); }
-.melano-stage__head small { font:700 12px/1 'Archivo',sans-serif; color:var(--ml-rust); }
-.melano-stage h3 { font-size:19px; letter-spacing:-.025em; margin:10px 0 6px; }
+.melano-stage h3 { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:19px; line-height:1.15; letter-spacing:-.025em; margin:0 0 8px; }
+.melano-stage h3 span { font:400 clamp(38px,5.6svh,62px)/.95 'Bebas Neue',sans-serif; color:var(--ml-ink); }
 .melano-stage p { margin:0; font-size:14px; line-height:1.45; }
 .melano-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .melano-groups > div { display:flex; flex-direction:column; gap:5px; padding-left:14px; border-left:3px solid var(--ml-blue); }
@@ -144,17 +136,25 @@ body:has(.journey-header) #inicio.melano-hero {
 .melano-groups span { font-size:12px; line-height:1.43; color:var(--ml-muted); }
 .melano-question { margin:0; padding:10px 0 0; border-top:1px solid #a2b6af; font:700 clamp(15px,1.3vw,19px)/1.35 'Archivo',sans-serif; color:var(--ml-green); }
 .melano-sources { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
-.melano-source-card { min-width:0; display:flex; flex-direction:column; gap:9px; padding:24px 27px; border-top:7px solid var(--ml-green); background:#fefefe; }
-.melano-source-card--quote { border-top-color:var(--ml-blue-ink); }
-.melano-source-card__head { display:flex; align-items:center; gap:11px; color:var(--ml-muted); font:700 11px/1.3 'Archivo',sans-serif; text-transform:uppercase; letter-spacing:.09em; }
-.melano-source-card__number { font:400 clamp(46px,5vw,72px)/1 'Bebas Neue',sans-serif; color:var(--ml-green); margin:10px 0 0; }
-.melano-source-card blockquote { margin:16px 0 9px; font:700 clamp(19px,2.1vw,29px)/1.23 'Archivo',sans-serif; letter-spacing:-.03em; color:var(--ml-blue-ink); }
-.melano-source-card h3 { font-size:22px; letter-spacing:-.02em; margin:0; }
-.melano-source-card p { margin:0; font-size:14px; line-height:1.47; }
-.melano-source-card a { display:inline-flex; align-items:center; gap:8px; align-self:start; margin-top:auto; padding-top:9px; color:var(--ml-blue-ink); font-size:12px; font-weight:700; border-bottom:1px solid currentColor; text-decoration:none; }
-.melano-reading-key { display:grid; grid-template-columns:minmax(200px,.8fr) 1.2fr; gap:30px; align-items:center; padding:15px 19px; border-left:6px solid var(--ml-blue); background:var(--ml-paper); }
-.melano-reading-key > div { display:flex; align-items:center; gap:12px; color:var(--ml-ink); font-size:15px; line-height:1.28; }
-.melano-reading-key p { margin:0; font-size:13px; line-height:1.5; }
+.melano-sources a {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:14px;
+  padding:13px 16px;
+  background:var(--ml-sky);
+  color:var(--ml-blue-ink);
+  font-size:13px;
+  line-height:1.4;
+  text-decoration:none;
+}
+.melano-sources strong { display:block; margin-bottom:3px; font-size:clamp(15px,1.25vw,19px); }
+.melano-sources a:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:3px; }
+@media (min-width: 901px) and (max-height: 740px) {
+  .melano-context-inner { gap:13px; }
+  .melano-context-heading h2 { margin:5px 0 8px; font-size:clamp(32px,5.4svh,40px); }
+  .melano-sources a { padding-block:9px; }
+}
 
 body:has(.journey-header) .melano-page #lectura.hb-material-reading { --material-paper:var(--ml-cream); --material-ink:var(--ml-ink); --material-rust:var(--ml-rust); --journey-label-color:var(--ml-blue-ink); }
 .melano-page #lectura.hb-material-reading > .text-only-entry { width:100%; min-width:0; }
@@ -214,20 +214,14 @@ body:has(.journey-header) .melano-page #lectura.hb-material-reading { --material
   .melano-hero__subtitle { font-size: 17px; }
   .melano-hero__intro { font-size: 14px; line-height: 1.5; }
   .melano-hero__next { font-size: 12px; }
-  .melano-context-screen { padding-block: 30px; }
-  .melano-context-top { align-items: start; }
-  .melano-context-top span { max-width: 145px; text-align: right; font-size: 10px; }
+  .melano-page { --ml-intro-size:16px; }
+  .melano-contexto { padding-block:30px; }
   .melano-context-heading h2 { font-size: clamp(30px, 8.8vw, 43px); }
-  .melano-context-heading > p:last-child { font-size: 16px; }
-  .melano-stages, .melano-groups, .melano-sources, .melano-reading-key { grid-template-columns: 1fr; }
+  .melano-stages, .melano-groups, .melano-sources { grid-template-columns: 1fr; }
   .melano-stages { gap: 10px; }
   .melano-stage { padding: 14px 17px; }
-  .melano-stage__head span { font-size: 52px; }
-  .melano-stage h3 { margin: 4px 0 5px; }
   .melano-stage p { font-size: 13px; }
   .melano-groups > div { padding-left: 11px; }
-  .melano-source-card { padding: 20px; }
-  .melano-reading-key { gap: 10px; }
 }
 @media(prefers-reduced-motion: reduce) {
  .melano-page * {scroll-behavior:auto;}
@@ -271,7 +265,7 @@ body:has(.journey-header) .melano-page #lectura.hb-material-reading { --material
 }
 .melano-interview p:not(.journey-block-label) {
   margin:1em 0 0;
-  font:500 clamp(17px,1.28vw,21px)/1.5 'Archivo',sans-serif;
+  font:500 var(--ml-intro-size)/1.5 'Archivo',sans-serif;
 }
 .melano-interview figure { margin:0; min-width:0; }
 .melano-interview iframe {
