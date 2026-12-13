@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Orbuch · Fuente Primaria y línea de tiempo (13/12/2026)
+
+Orbuch incorpora la entrevista JS3K7wDm0mg en el cuarto bloque, con fondo #C73D2C. El Contexto conserva únicamente la línea de tiempo ilustrada de 17 hitos. Los cuadernillos siguen accesibles desde la cronología y los créditos.
+
 ## Galak · Fuente Primaria (13/12/2026)
 
 Galak incorpora la entrevista o8hfAkLY91Q entre Contexto y Lectura sobre fondo negro. Comparte con Melano el componente FuentePrimaria y la secuencia de seis bloques. Cada obra conserva su propia paleta, su enlace al video y su epígrafe.

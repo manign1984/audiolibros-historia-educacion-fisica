@@ -6,16 +6,12 @@ import '@fontsource/archivo/500.css';
 import '@fontsource/archivo/600.css';
 import '@fontsource/archivo/700.css';
 import OrbuchApp from './OrbuchApp.jsx';
-import HistoricalContextEnhancement from './HistoricalContextCarousel.jsx';
 import './orbuch.css';
 import '../reader.css';
-import './orbuch-context-carousel-full-slide.css';
+import './orbuch-context-carousel.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <>
-      <OrbuchApp />
-      <HistoricalContextEnhancement />
-    </>
+    <OrbuchApp />
   </React.StrictMode>,
 );
