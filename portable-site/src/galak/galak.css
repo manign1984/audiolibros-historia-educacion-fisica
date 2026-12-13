@@ -176,3 +176,7 @@ body:has(.journey-header) .galak-journey #lectura.hb-material-reading {
 }
 .galak-journey .source-interview .journey-block-label,
 .galak-journey .source-interview a { color:#ebc08d; }
+
+/* Compensar el margen adicional del menú al entrar al bloque desde el encabezado. */
+.galak-journey #fuente-primaria { scroll-margin-top:-16px; }
+.galak-journey .source-interview figcaption span { text-wrap:balance; }
