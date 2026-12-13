@@ -4,7 +4,7 @@
 }
 .orbuch-page #fuente-primaria :focus-visible { outline:3px solid white; outline-offset:3px; }
 html:has(.orbuch-page) { scroll-padding-top:var(--journey-header-height,80px); }
-.orbuch-chronology {
+.orbuch-page #contexto.orbuch-chronology {
   box-sizing:border-box;
   display:grid;
   grid-template-columns:minmax(0,1280px);
@@ -47,7 +47,7 @@ html:has(.orbuch-page) { scroll-padding-top:var(--journey-header-height,80px); }
 .oh-copy .oh-note { margin-top:14px; padding-left:14px; border-left:3px solid var(--accent); color:#405766; font-size:14px; }
 .oh-copy a { display:inline-block; margin-top:14px; font-size:14px; font-weight:700; }
 @media(max-height:760px) and (min-width:901px) {
-  .orbuch-chronology { padding-block:16px; }
+  .orbuch-page #contexto.orbuch-chronology { padding-block:16px; }
   .oh-years { margin:10px 0; }
   .oh-copy h3 { margin:9px 0; font-size:32px; }
   .oh-copy p { font-size:16px; line-height:1.4; }
