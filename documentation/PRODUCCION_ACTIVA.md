@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Melano · Fuente Primaria (12/12/2026)
+
+Por pedido del responsable, Melano incorpora la entrevista de YouTube dUP1KbnAdQg entre Contexto y Lectura. Solo este recorrido tiene seis bloques. Se conservan los enlaces a Lectura y Créditos. Queda por verificar la reproducción en el sitio público.
+
 ## Aisenstein · Segunda pantalla de Contexto (02/12/2026)
 
 La pantalla de conciencia histórica conserva el tamaño de su título. El párrafo introductorio gana ancho y cuerpo, las descripciones se alinean bajo Pasado, Presente y Futuro y la pregunta de lectura queda debajo de su rótulo. Próximo paso: comprobación del responsable en la página publicada.
