@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Inicio · Entrada progresiva de títulos (13/12/2026)
+
+Primer movimiento del carrusel de la biblioteca. El título y el subtítulo aparecen por renglón según el ancho disponible, con una demora acumulada máxima de 480 ms. La preferencia de movimiento reducido mantiene el encabezado estático. Se conservan la rotación, el fundido de las fotos y los accesos existentes. Los demás movimientos quedan pendientes de indicación.
+
 ## Orbuch · Fuente Primaria y línea de tiempo (13/12/2026)
 
 Orbuch incorpora la entrevista JS3K7wDm0mg en el cuarto bloque, con fondo #C73D2C. El Contexto conserva únicamente la línea de tiempo ilustrada de 17 hitos. Los cuadernillos siguen accesibles desde la cronología y los créditos.
