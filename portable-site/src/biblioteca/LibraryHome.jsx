@@ -209,20 +209,22 @@ function Hero({ saved, toggle }) {
     aria-roledescription="carrusel"
     style={{ '--hero-rotation-duration': `${HERO_ROTATION_MS}ms`, '--hero-fade-duration': `${HERO_CROSSFADE_MS}ms` }}
   >
-    {catalog.map((item, i) => {
-      const artwork = item.heroArtwork ?? item.artwork;
-      const imageSrc = /^https?:\/\//i.test(artwork ?? '') ? artwork : href(artwork);
-      const artClass = `hero-art hero-art--${item.id} ${i === index ? 'is-active' : ''}`;
-      return artwork ? <img
-        key={item.id}
-        className={artClass}
-        src={imageSrc}
-        alt=""
-        aria-hidden="true"
-        loading={i === 0 ? 'eager' : 'lazy'}
-        fetchPriority={i === 0 ? 'high' : 'low'}
-      /> : <div key={item.id} className={`${artClass} hero-art--type tone-${item.coverTone}`} aria-hidden="true" />;
-    })}
+    <div className="hero-images" aria-hidden="true">
+      {catalog.map((item, i) => {
+        const artwork = item.heroArtwork ?? item.artwork;
+        const imageSrc = /^https?:\/\//i.test(artwork ?? '') ? artwork : href(artwork);
+        const artClass = `hero-art hero-art--${item.id} ${i === index ? 'is-active' : ''}`;
+        return artwork ? <img
+          key={item.id}
+          className={artClass}
+          src={imageSrc}
+          alt=""
+          aria-hidden="true"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchPriority={i === 0 ? 'high' : 'low'}
+        /> : <div key={item.id} className={`${artClass} hero-art--type tone-${item.coverTone}`} aria-hidden="true" />;
+      })}
+    </div>
     <div className="hero-shade" />
     {entry.heroCaption && <p className="hero-image-caption hero-image-caption--photo"><span className="sr-only">Epígrafe de la imagen: </span>{entry.heroCaption}</p>}
     <div className="library-shell hero-inner">
