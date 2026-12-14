@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Biblioteca · Expansión al abrir una miniatura (14/12/2026)
+
+Movimiento 6. La miniatura elegida se expande sobre el catálogo y se funde con el inicio de la obra. Vite incorpora la transición entre documentos a las páginas de la biblioteca. Solo se activa al abrir el enlace de una miniatura cargada en la misma pestaña y con movimiento permitido. Se conserva la navegación normal si falta soporte. El regreso, los enlaces de progreso y el carrusel quedan fuera del efecto.
+
 ## Biblioteca · Movimiento de miniaturas (14/12/2026)
 
 Movimiento 5 en las miniaturas compartidas del catálogo, los estantes y Mi lista. Al pasar el mouse o enfocar el enlace con teclado, la foto se acerca dentro del marco, una línea verde recorre el borde inferior y los auriculares dan paso a una flecha. Con movimiento reducido se conservan señales estáticas. El carrusel y los recorridos individuales siguen sin cambios.

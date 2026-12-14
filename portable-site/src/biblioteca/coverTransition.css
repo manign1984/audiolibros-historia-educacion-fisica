@@ -1,0 +1,33 @@
+/* Share the outgoing thumbnail with the destination viewport, not its title or badge. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep temporary font overflow from resizing the mobile snapshot. */
+  :root:active-view-transition #root { overflow-x: clip; }
+  ::view-transition { background: #0c0e15; }
+
+  ::view-transition-group(catalog-background) { z-index: 0; }
+  ::view-transition-old(catalog-background) {
+    animation: catalog-away 580ms ease-in both;
+  }
+  ::view-transition-group(root) {
+    z-index: 1;
+    animation-duration: 850ms;
+    animation-timing-function: cubic-bezier(.65, 0, .2, 1);
+  }
+  ::view-transition-image-pair(root) {
+    overflow: clip;
+    animation: cover-corners 850ms ease both;
+  }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) {
+    animation: cover-arrive 450ms 460ms ease-in-out both;
+  }
+}
+@keyframes catalog-away { to { opacity: 0; } }
+@keyframes cover-corners { from { border-radius: 7px; } to { border-radius: 0; } }
+@keyframes cover-arrive { from { opacity: 0; } to { opacity: 1; } }
