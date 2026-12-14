@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Biblioteca · Movimiento de miniaturas (14/12/2026)
+
+Movimiento 5 en las miniaturas compartidas del catálogo, los estantes y Mi lista. Al pasar el mouse o enfocar el enlace con teclado, la foto se acerca dentro del marco, una línea verde recorre el borde inferior y los auriculares dan paso a una flecha. Con movimiento reducido se conservan señales estáticas. El carrusel y los recorridos individuales siguen sin cambios.
+
 ## Inicio · Fundido entre portadas (14/12/2026)
 
 Segundo movimiento del carrusel. Las fotos se funden durante 1,2 s en una capa aislada. Cada foto conserva su encuadre incluso al salir. Continúan vigentes los títulos por renglón, el intervalo de 10 s, la pausa y la preferencia de movimiento reducido.
