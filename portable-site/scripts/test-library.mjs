@@ -35,8 +35,8 @@ assert.equal(aisenstein?.shortTitle, '¿Hacemos tabla rasa del pasado?', 'El tí
 assert.equal(hobsbawm?.shortTitle, 'Historia del siglo XX', 'El título de Hobsbawm debe quedar asociado exclusivamente a su obra.');
 const libraryHome = await readFile(new URL('../src/biblioteca/LibraryHome.jsx', import.meta.url), 'utf8');
 const cardSection = libraryHome.slice(libraryHome.indexOf('function WorkCard('), libraryHome.indexOf('function Shelf('));
-assert.match(cardSection, /<span className="status-badge status-badge--ready"><Headphones[^>]*\/> Leer \+ escuchar<\/span>/,
-  'Todas las tarjetas usan el cartel verde Leer + escuchar.');
+assert.match(cardSection, /<span className="status-badge status-badge--ready">\s*<span className="cover-action" aria-hidden="true">\s*<Headphones[^>]*\/>\s*<ArrowRight[^>]*\/>\s*<\/span>\s*Leer \+ escuchar\s*<\/span>/,
+  'El cartel conserva el texto y alterna entre auriculares y flecha sin tapar la portada.');
 assert.doesNotMatch(cardSection, /En preparación|Edición en revisión|Solo lectura|Sincronización pendiente|Sin audio/,
   'Las tarjetas no muestran estados internos de producción.');
 

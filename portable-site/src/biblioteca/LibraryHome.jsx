@@ -76,8 +76,13 @@ function WorkCard({ entry, saved, toggle, progress = 0 }) {
   return <article className="work-card">
     <a className="work-card-cover" href={href(entry.path)} aria-label={`${readableWork ? 'Abrir recorrido' : (editorialLanding ? 'Explorar recorrido' : 'Ver ficha')}: ${entry.author}. ${entry.title}`}>
       <Cover entry={entry} />
-      <span className="status-badge status-badge--ready"><Headphones size={12} aria-hidden="true" /> Leer + escuchar</span>
-      <span className="cover-open" aria-hidden="true">{textOnly ? <BookOpen size={19} /> : readableWork ? <Play size={19} fill="currentColor" /> : <ArrowRight size={20} />}</span>
+      <span className="status-badge status-badge--ready">
+        <span className="cover-action" aria-hidden="true">
+          <Headphones size={12} />
+          <ArrowRight size={12} strokeWidth={2.5} />
+        </span>
+        Leer + escuchar
+      </span>
     </a>
     <div className={`work-card-info ${continuation ? '' : 'work-card-info--no-continuation'}`}>
       <div className="work-card-title">
