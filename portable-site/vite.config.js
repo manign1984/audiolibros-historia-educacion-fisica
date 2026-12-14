@@ -22,6 +22,27 @@ function preservePublicAssetPaths() {
   };
 }
 
+// Both documents must opt in before the browser takes its navigation snapshots.
+function coverTransition() {
+  return {
+    name: 'cover-transition',
+    transformIndexHtml: {
+      order: 'pre',
+      handler() {
+        return [
+          {
+            tag: 'style',
+            children: '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }',
+            injectTo: 'head-prepend',
+          },
+          { tag: 'link', attrs: { rel: 'stylesheet', href: '/src/biblioteca/coverTransition.css' }, injectTo: 'head' },
+          { tag: 'script', attrs: { type: 'module', src: '/src/biblioteca/coverTransition.js' }, injectTo: 'head' },
+        ];
+      },
+    },
+  };
+}
+
 function libraryMetadata() {
   return {
     name: 'library-metadata',
@@ -47,7 +68,7 @@ function libraryMetadata() {
 
 export default defineConfig({
   base,
-  plugins: [soaresLocalCandidate(), libraryMetadata(), preservePublicAssetPaths(), react()],
+  plugins: [soaresLocalCandidate(), coverTransition(), libraryMetadata(), preservePublicAssetPaths(), react()],
   build: {
     rollupOptions: {
       input: {
