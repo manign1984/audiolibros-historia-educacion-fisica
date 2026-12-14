@@ -104,26 +104,32 @@
 }
 
 
-/* Biblioteca · rotación de destacados. Las obras siguen siendo enlaces
-   funcionales y el inicio sigue midiendo una pantalla útil. El fundido dura
-   700 ms; el tiempo de exposición por portada es 10 s (sin autoplay cuando
-   el sistema solicita movimiento reducido). */
-.library-page .hero-art {
-  opacity:0;
-  transition:opacity var(--hero-fade-duration,700ms) ease-in-out;
+/* Fundir las fotos sobre una superficie transparente, sin sumar el fondo
+   oscuro ni las capas de lectura. El texto conserva su propio ritmo. */
+.library-page .hero-images {
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  isolation:isolate;
   pointer-events:none;
+}
+.library-page .hero-images .hero-art {
+  z-index:auto;
+  opacity:0;
+  mix-blend-mode:plus-lighter;
+  transition:opacity 1200ms ease-in-out;
 }
 .library-page .hero-art.is-active {opacity:1;}
 .library-page .hero-art--type {
   background:linear-gradient(122deg, transparent 58%, #ffffff20 58% 66%, transparent 66% 79%, #ffffff16 79% 88%, transparent 88%),
     linear-gradient(128deg, var(--tone-dark), var(--tone));
 }
-.library-page .hero--melano-militares-juramentados .hero-art.is-active {
+.library-page .hero-images .hero-art--melano-militares-juramentados {
   width:100%;
   object-position:72% 50%;
 }
-.library-page .hero--soares-corrientes-gimnasticas .hero-art.is-active {object-position:65% 75%;}
-.library-page .hero--thwaites-rey-democracia-argentina .hero-art {object-position:50% 65%;}
+.library-page .hero-images .hero-art--soares-corrientes-gimnasticas {object-position:65% 75%;}
+.library-page .hero-images .hero-art--thwaites-rey-democracia-argentina {object-position:50% 65%;}
 .library-page .hero-content {max-width:min(100%, 660px);}
 .library-page .hero-author {margin:clamp(4px,2.6cqh,26px) 0 clamp(8px,2cqh,15px);}
 .library-page .hero-description {

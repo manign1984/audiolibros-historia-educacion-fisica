@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Inicio · Fundido entre portadas (14/12/2026)
+
+Segundo movimiento del carrusel. Las fotos se funden durante 1,2 s en una capa aislada. Cada foto conserva su encuadre incluso al salir. Continúan vigentes los títulos por renglón, el intervalo de 10 s, la pausa y la preferencia de movimiento reducido.
+
 ## Inicio · Entrada progresiva de títulos (13/12/2026)
 
 Primer movimiento del carrusel de la biblioteca. El título y el subtítulo aparecen por renglón según el ancho disponible, con una demora acumulada máxima de 480 ms. La preferencia de movimiento reducido mantiene el encabezado estático. Se conservan la rotación, el fundido de las fotos y los accesos existentes. Los demás movimientos quedan pendientes de indicación.

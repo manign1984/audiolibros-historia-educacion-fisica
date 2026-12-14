@@ -376,7 +376,9 @@ assert.match(librarySource, /aria-roledescription="carrusel"/, 'Identificar el c
 assert.match(librarySource, /aria-live=\{rotating \? 'off' : 'polite'\}/, 'Evitar anuncios espontáneos durante autoplay.');
 assert.match(librarySource, /aria-label=\{reducedMotion \? [\s\S]*?'Reanudar rotación automática' : 'Pausar rotación automática'\}/, 'La pausa debe ser un control accesible y reversible.');
 assert.match(heroSection, /onClick=\{\(\) => setIndex\(i\)\}/, 'La selección manual cambia de portada sin modificar la pausa.');
-assert.match(libraryCss, /transition:opacity var\(--hero-fade-duration,700ms\)/, 'Las imágenes deben cambiar por fundido.');
+assert.match(heroSection, /className="hero-images"[^>]*>[\s\S]*?catalog\.map/, 'Las portadas comparten una capa independiente.');
+assert.match(libraryCss, /\.hero-images\s*\{[^}]*isolation:isolate/, 'El fundido se aísla del fondo y del texto.');
+assert.match(libraryCss, /\.hero-images \.hero-art\s*\{[^}]*mix-blend-mode:plus-lighter;[^}]*transition:opacity 1200ms ease-in-out;/, 'Las fotos se funden en 1,2 s sin oscurecerse a mitad del cambio.');
 assert.match(libraryCss, /animation:hero-content-fade var\(--hero-fade-duration,700ms\)/, 'Los textos deben acompañar el fundido.');
 assert.match(libraryCss, /@media\(prefers-reduced-motion:reduce\)/, 'Debe existir variante sin animaciones.');
 assert.match(libraryCss, /\.library-page \.hero-pagination \.hero-rotation-toggle\s*\{[\s\S]*?width:44px;/, 'La pausa debe tener un objetivo táctil visible.');
