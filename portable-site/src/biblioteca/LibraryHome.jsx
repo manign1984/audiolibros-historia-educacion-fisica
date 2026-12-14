@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, Bookmark, Check, ChevronLeft, ChevronRight, Clock3, Headphones, Library, Pause, Play, Search, X } from 'lucide-react';
 import { catalog, workRegistry, programGroups, filterCatalog, resolveSitePath, citationAsPlainText, canReadAndListen, matchesAvailability } from './catalog.js';
 import { formatDuration, readList, readProgress, saveList } from './libraryState.js';
@@ -117,7 +117,34 @@ const heroTitleLead = {
   'thwaites-rey-democracia-argentina': 'La democracia argentina',
 };
 
+function titleWords(text) {
+  // Keep spaces outside the inline spans so the browser still balances the heading.
+  return text.split(/(\s+)/).map((part, index) => index % 2
+    ? part
+    : <span key={index} className="hero-title-word">{part}</span>);
+}
+
 function HeroTitle({ entry }) {
+  const heading = useRef(null);
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const words = [...heading.current.querySelectorAll('.hero-title-word')];
+    function staggerLines() {
+      if (!words[0]?.isConnected) return;
+      // Ignore the animated offset when the web font changes the initial wrapping.
+      const tops = words.map(word => Math.round(
+        word.getBoundingClientRect().top - (parseFloat(getComputedStyle(word).top) || 0),
+      ));
+      const lines = [...new Set(tops)];
+      const step = Math.min(115, 480 / Math.max(1, lines.length - 1));
+      words.forEach((word, index) => {
+        word.style.setProperty('--line-delay', `${lines.indexOf(tops[index]) * step}ms`);
+      });
+    }
+    staggerLines();
+    if (document.fonts?.status === 'loading') document.fonts.ready.then(staggerLines);
+  }, [entry.id]);
+
   const title = entry.title;
   const lead = heroTitleLead[entry.id];
   const separator = /[.:?] (?=\S)/.exec(title);
@@ -126,8 +153,8 @@ function HeroTitle({ entry }) {
     : separator ? separator.index + 1 : title.length;
   const subtitle = title.slice(split).trimStart();
 
-  return <h1 id="hero-title" className={split > 46 ? 'hero-title--long' : undefined}>
-    {title.slice(0, split)}{subtitle && <> <span>{subtitle}</span></>}
+  return <h1 ref={heading} id="hero-title" className={split > 46 ? 'hero-title--long' : undefined}>
+    {titleWords(title.slice(0, split))}{subtitle && <> <span className="hero-subtitle">{titleWords(subtitle)}</span></>}
   </h1>;
 }
 
