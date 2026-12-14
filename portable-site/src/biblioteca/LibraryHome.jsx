@@ -3,6 +3,8 @@ import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, Bookmark, Check, ChevronLef
 import { catalog, workRegistry, programGroups, filterCatalog, resolveSitePath, citationAsPlainText, canReadAndListen, matchesAvailability } from './catalog.js';
 import { formatDuration, readList, readProgress, saveList } from './libraryState.js';
 
+import { returnPoint } from './coverTransition.js';
+
 const base = import.meta.env.BASE_URL;
 const href = (path) => resolveSitePath(path, base);
 const readable = catalog.filter((entry) => canReadAndListen(entry) || entry.status === 'text');
@@ -283,9 +285,10 @@ export function ProjectFooter() {
 export default function LibraryHome() {
   const initialView = new URLSearchParams(window.location.search).get('vista');
   const [view, setView] = useState(['explore', 'list'].includes(initialView) ? initialView : 'home');
-  const [query, setQuery] = useState('');
-  const [order, setOrder] = useState('author');
-  const [status, setStatus] = useState('all');
+  const [point] = useState(returnPoint);
+  const [query, setQuery] = useState(point?.query ?? '');
+  const [order, setOrder] = useState(point?.order ?? 'author');
+  const [status, setStatus] = useState(point?.status ?? 'all');
   const { saved, toggle, notice } = usePersonalLibrary();
   const progress = useMemo(() => Object.fromEntries(readable.map((entry) => { try { return [entry.id, readProgress(window.localStorage, entry)]; } catch { return [entry.id, 0]; } })), []);
   const continuing = readable.filter((entry) => progress[entry.id] > 3 && progress[entry.id] < entry.duration - 3);

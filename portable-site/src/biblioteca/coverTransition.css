@@ -31,3 +31,21 @@
 @keyframes catalog-away { to { opacity: 0; } }
 @keyframes cover-corners { from { border-radius: 7px; } to { border-radius: 0; } }
 @keyframes cover-arrive { from { opacity: 0; } to { opacity: 1; } }
+
+/* The old reading page yields to the photo while the catalog returns behind it. */
+@media (prefers-reduced-motion: no-preference) {
+  .returning-to-catalog::view-transition-new(catalog-background) {
+    animation: catalog-away 520ms ease-out reverse both;
+  }
+  .returning-to-catalog::view-transition-group(root) {
+    animation-duration: 760ms;
+    animation-timing-function: cubic-bezier(.45, 0, .18, 1);
+  }
+  .returning-to-catalog::view-transition-image-pair(root) {
+    animation: cover-corners 760ms ease reverse both;
+  }
+  .returning-to-catalog::view-transition-new(root) {
+    animation: thumbnail-return 380ms ease-out both;
+  }
+}
+@keyframes thumbnail-return { from { opacity: 0; } to { opacity: 1; } }
