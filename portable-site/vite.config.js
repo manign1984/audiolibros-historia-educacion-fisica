@@ -46,7 +46,11 @@ function coverTransition() {
 function libraryMetadata() {
   return {
     name: 'library-metadata',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, context) {
+      // Let the library mount before pagereveal takes the return snapshot.
+      if (context.path === '/index.html') {
+        html = html.replaceAll('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin');
+      }
       return {
         html: html
           .replaceAll('__LIBRARY_NAME__', LIBRARY_CONFIG.name)

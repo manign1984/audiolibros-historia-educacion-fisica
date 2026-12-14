@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Biblioteca · Regreso animado al catálogo (14/12/2026)
+
+Movimiento 7. Al regresar con Biblioteca o Atrás, la lectura se funde con su miniatura y se contrae hasta la tarjeta de origen en 760 ms. La entrada del historial conserva la búsqueda, el orden, el filtro y la posición de la tarjeta en la grilla o en Seguí donde dejaste. El efecto requiere soporte de transiciones entre documentos y de la API de navegación. Se respeta la preferencia de movimiento reducido y se conserva el enlace habitual para accesos directos.
+
 ## Biblioteca · Expansión al abrir una miniatura (14/12/2026)
 
 Movimiento 6. La miniatura elegida se expande sobre el catálogo y se funde con el inicio de la obra. Vite incorpora la transición entre documentos a las páginas de la biblioteca. Solo se activa al abrir el enlace de una miniatura cargada en la misma pestaña y con movimiento permitido. Se conserva la navegación normal si falta soporte. El regreso, los enlaces de progreso y el carrusel quedan fuera del efecto.
