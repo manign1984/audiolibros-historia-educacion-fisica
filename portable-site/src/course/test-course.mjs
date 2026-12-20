@@ -55,7 +55,7 @@ test('reintenta el mismo lote y mantiene cuadernos separados por cuenta', async 
   await new Promise(resolve => setImmediate(resolve));
   await stop();
   assert.deepEqual(batches[0], batches[1]);
-  assert.deepEqual(batches[0].map(event => event.kind), ['page_open', 'note_create']);
+  assert.deepEqual(batches[0].map(event => event.kind).filter(kind => kind !== 'connected_time'), ['page_open', 'note_create']);
   assert.equal(batches[0][1].page, 'obra');
   assert.equal(batches[0][1].text, undefined);
   const stopNext = startTelemetry('cuenta-b', async () => {});

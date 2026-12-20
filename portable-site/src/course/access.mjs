@@ -57,7 +57,7 @@ function accessPanel() {
       <p role="status" aria-live="polite"></p>
       <details>
         <summary>Datos de uso de la cursada</summary>
-        <p>Con tu cuenta se registran el tiempo activo en pantalla, las interacciones, el uso del audiolibro y las acciones de tu cuaderno. El texto de tus anotaciones se guarda en este navegador.</p>
+        <p>Con tu cuenta se registran el tiempo con la biblioteca abierta, el tiempo activo en pantalla, las interacciones, el uso del audiolibro y las acciones de tu cuaderno. El texto de tus anotaciones se guarda en este navegador.</p>
         <a data-privacy target="_blank" rel="noopener noreferrer">Informaci�n sobre el uso de los datos</a>
       </details>
     </form>`;
@@ -139,6 +139,12 @@ export async function startCourse() {
   accountBar.innerHTML = '<button type="button">Cerrar sesi�n</button>';
   root.before(accountBar);
   const close = accountBar.firstElementChild;
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted || Number(sessionStorage.getItem(`${SESSION_KEY}:until`)) === expiration) return;
+    root.hidden = true;
+    root.inert = true;
+    location.reload();
+  });
   const stop = startTelemetry(identity, async events => {
     try {
       await request('rest/v1/rpc/tec_course_events', { token: await authorize(), body: { batch: events }, keepalive: true });

@@ -90,6 +90,7 @@ export function startTelemetry(userId, send) {
 
   let visible = document.visibilityState === 'visible';
   let lastSample = performance.now();
+  let lastConnectionSample = lastSample;
   let lastInput = lastSample;
   function presence() {
     const to = performance.now();
@@ -154,12 +155,20 @@ export function startTelemetry(userId, send) {
     }, true);
   }
 
-  const checkpoint = () => { presence(); reportAudio(); return flush(); };
+  const checkpoint = () => {
+    const now = performance.now();
+    const ms = Math.round(Math.min(now - lastConnectionSample, 60_000));
+    if (ms > 0) add('connected_time', { ms });
+    lastConnectionSample = now;
+    presence();
+    reportAudio();
+    return flush();
+  };
   const timer = setInterval(checkpoint, REPORT_MS);
   listen(window, 'pagehide', checkpoint);
   listen(window, 'pageshow', event => {
     if (!event.persisted) return;
-    lastSample = lastInput = performance.now();
+    lastConnectionSample = lastSample = lastInput = performance.now();
     visible = document.visibilityState === 'visible';
     previous = undefined;
     add('page_restore');

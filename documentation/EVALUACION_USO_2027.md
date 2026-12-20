@@ -33,6 +33,7 @@ order by participant_id, client_at, received_at;
 | Eventos | Unidad de observaci�n |
 | --- | --- |
 | `sign_in`, `sign_out`, `page_open`, `page_restore` | Inicio y cierre expl�citos de sesi�n, apertura y regreso a una p�gina. `visit` identifica la pesta�a a trav�s de navegaciones y `view_id`, el documento cargado. |
+| `connected_time` | Milisegundos observados con la pesta�a abierta y la cuenta iniciada, incluso en segundo plano. Cada muestra se limita a 60 s para acotar el efecto de la suspensi�n del navegador. Varias pesta�as pueden superponerse. |
 | `active_time` | Milisegundos con la p�gina visible, con un l�mite de 2 minutos sin interacci�n. Se toman muestras de hasta 15 s. Varias pesta�as visibles pueden generar intervalos superpuestos. |
 | `click`, `reader_open`, `list_add`, `list_remove` | Clase del control, apertura del lector y obra agregada o quitada. Se registran controles y enlaces, sin coordenadas ni t�rminos de b�squeda. |
 | `audio_playing`, `audio_pause`, `audio_seeked`, `audio_ended`, `audio_time` | Inicio o reanudaci�n, pausa, salto, final y milisegundos de reproducci�n observada. La velocidad se tiene en cuenta para medir tiempo real. La posici�n del reproductor se guarda por separado. Se registra el audio propio de la biblioteca, incluso con la pesta�a en segundo plano cuando el navegador entrega eventos. Para videos externos se registra el clic en el enlace disponible. |

@@ -19,7 +19,7 @@ create table tec_course.activity (
   client_at timestamptz not null,
   received_at timestamptz not null default statement_timestamp(),
   kind text not null check (kind in (
-    'sign_in', 'sign_out', 'page_open', 'page_restore', 'active_time', 'click', 'reader_open',
+    'sign_in', 'sign_out', 'page_open', 'page_restore', 'connected_time', 'active_time', 'click', 'reader_open',
     'list_add', 'list_remove', 'note_create', 'note_update', 'note_delete',
     'audio_playing', 'audio_pause', 'audio_seeked', 'audio_ended', 'audio_time'
   )),
@@ -27,7 +27,7 @@ create table tec_course.activity (
   ms integer check (ms between 1 and 120000),
   position_ms integer check (position_ms between 0 and 172800000),
   primary key (participant_id, id),
-  check ((kind in ('active_time', 'audio_time')) = (ms is not null)),
+  check ((kind in ('connected_time', 'active_time', 'audio_time')) = (ms is not null)),
   check ((kind like 'audio_%') = (position_ms is not null)),
   check ((kind in ('click', 'list_add', 'list_remove')) = (action is not null))
 );
