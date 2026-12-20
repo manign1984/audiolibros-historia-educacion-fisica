@@ -1,5 +1,6 @@
 import { soaresLocalCandidate } from './scripts/soares-local-candidate.mjs';
 import react from '@vitejs/plugin-react';
+import courseGate from './src/course/gate-plugin.mjs';
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { LIBRARY_CONFIG, workRegistry } from './src/biblioteca/catalog.js';
@@ -72,7 +73,7 @@ function libraryMetadata() {
 
 export default defineConfig({
   base,
-  plugins: [soaresLocalCandidate(), coverTransition(), libraryMetadata(), preservePublicAssetPaths(), react()],
+  plugins: [courseGate(), soaresLocalCandidate(), coverTransition(), libraryMetadata(), preservePublicAssetPaths(), react()],
   build: {
     rollupOptions: {
       input: {

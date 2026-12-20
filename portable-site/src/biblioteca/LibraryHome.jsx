@@ -4,6 +4,7 @@ import { catalog, workRegistry, programGroups, filterCatalog, resolveSitePath, c
 import { formatDuration, readList, readProgress, saveList } from './libraryState.js';
 
 import { returnPoint } from './coverTransition.js';
+import { courseAccount, courseStorage, recordCourseEvent } from '../course/telemetry.mjs';
 
 const base = import.meta.env.BASE_URL;
 const href = (path) => resolveSitePath(path, base);
@@ -11,14 +12,15 @@ const readable = catalog.filter((entry) => canReadAndListen(entry) || entry.stat
 const validIds = workRegistry.map((entry) => entry.id);
 
 function usePersonalLibrary() {
-  const [saved, setSaved] = useState(() => { try { return readList(window.localStorage, validIds); } catch { return []; } });
+  const [saved, setSaved] = useState(() => { try { return readList(courseStorage, validIds); } catch { return []; } });
   const [notice, setNotice] = useState('');
   function toggle(entry) {
     const exists = saved.includes(entry.id);
     const next = exists ? saved.filter((id) => id !== entry.id) : [...saved, entry.id];
     setSaved(next);
+    recordCourseEvent(exists ? 'list_remove' : 'list_add', { action: entry.id });
     let persisted = false;
-    try { persisted = saveList(window.localStorage, next); } catch { /* Browser storage may be unavailable. */ }
+    try { persisted = saveList(courseStorage, next); } catch { /* Browser storage may be unavailable. */ }
     setNotice(persisted ? `${exists ? 'Quitado de' : 'Agregado a'} Mi lista: ${entry.shortTitle}.` : 'La lista se mantiene en esta visita. Este navegador no permite guardarla.');
   }
   useEffect(() => {
@@ -290,7 +292,7 @@ export default function LibraryHome() {
   const [order, setOrder] = useState(point?.order ?? 'author');
   const [status, setStatus] = useState(point?.status ?? 'all');
   const { saved, toggle, notice } = usePersonalLibrary();
-  const progress = useMemo(() => Object.fromEntries(readable.map((entry) => { try { return [entry.id, readProgress(window.localStorage, entry)]; } catch { return [entry.id, 0]; } })), []);
+  const progress = useMemo(() => Object.fromEntries(readable.map((entry) => { try { return [entry.id, readProgress(courseStorage, entry)]; } catch { return [entry.id, 0]; } })), []);
   const continuing = readable.filter((entry) => progress[entry.id] > 3 && progress[entry.id] < entry.duration - 3);
   const entries = useMemo(
     () => filterCatalog(catalog, query).filter((entry) =>
@@ -312,7 +314,7 @@ export default function LibraryHome() {
   }, []);
   const resetFilters = () => { setQuery(''); setStatus('all'); };
   return <div className="library-page" id="top"><a className="skip-link" href="#catalogo">Saltar al catálogo</a><Header view={view} onView={changeView} /><main>
-    {view === 'home' ? <Hero saved={saved} toggle={toggle} /> : <section className="library-shell page-intro"><p className="eyebrow">TU BIBLIOTECA DE HISTORIA</p><h1>{view === 'list' ? 'Mi lista.' : 'Cada lectura, un recorrido.'}</h1><p>{view === 'list' ? 'Tus lecturas guardadas en este navegador. Sin cuentas, a tu ritmo.' : 'Explorá las lecturas por autor o unidad del programa.'}</p></section>}
+    {view === 'home' ? <Hero saved={saved} toggle={toggle} /> : <section className="library-shell page-intro"><p className="eyebrow">TU BIBLIOTECA DE HISTORIA</p><h1>{view === 'list' ? 'Mi lista.' : 'Cada lectura, un recorrido.'}</h1><p>{view === 'list' ? (courseAccount() ? 'Tus lecturas guardadas para esta cuenta en este navegador.' : 'Tus lecturas guardadas en este navegador. Sin cuentas, a tu ritmo.') : 'Explorá las lecturas por autor o unidad del programa.'}</p></section>}
     <div className="library-shell catalog-area" id="catalogo">
       {view === 'home' && continuing.length > 0 && <Shelf id="continuar" title="Seguí donde dejaste" entries={continuing} saved={saved} toggle={toggle} progress={progress} />}
       <section className="results" aria-labelledby="results-title">
