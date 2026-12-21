@@ -26,7 +26,7 @@ function saveSession(tokens) {
 }
 
 async function authorize() {
-  if (!session || Date.now() >= expiration) throw Object.assign(new Error('Sesi�n vencida'), { status: 401 });
+  if (!session || Date.now() >= expiration) throw Object.assign(new Error('Sesión vencida'), { status: 401 });
   if (session.expires - Date.now() > 30_000) return session.access;
   refreshing ??= request('auth/v1/token?grant_type=refresh_token', { body: { refresh_token: session.refresh } })
     .then(saveSession).finally(() => { refreshing = undefined; });
@@ -44,23 +44,28 @@ function accessPanel() {
   const panel = document.createElement('main');
   panel.className = 'course-access';
   panel.innerHTML = `
-    <form class="course-access__form">
+    <section class="course-access__card" aria-labelledby="course-welcome-title">
       <p class="course-access__brand">Biblioteca Digital +TEC UNAHUR</p>
-      <h1>Ingres� a la biblioteca</h1>
-      <p>Historia de la Educaci�n F�sica</p>
-      <label for="course-email">Correo registrado en la cursada</label>
-      <input id="course-email" type="email" autocomplete="email" required>
-      <label id="course-code-label" for="course-code" hidden>C�digo de acceso</label>
-      <input id="course-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" hidden>
-      <button type="submit">Enviar c�digo</button>
-      <button type="button" class="course-access__reset" hidden>Usar otro correo o pedir otro c�digo</button>
-      <p role="status" aria-live="polite"></p>
+      <h1 id="course-welcome-title">Te damos la bienvenida</h1>
+      <p>Esta biblioteca forma parte de un proyecto de investigación de la Universidad Nacional de Hurlingham. Estudiamos cómo se usan la lectura, los audiolibros y las anotaciones para aprender Historia de la Educación Física.</p>
+      <p>Tu experiencia al usar la biblioteca con tu cuenta puede ayudar a mejorar los materiales de estudio y aportar a la investigación en la universidad pública argentina.</p>
       <details>
-        <summary>Datos de uso de la cursada</summary>
-        <p>Con tu cuenta se registran el tiempo con la biblioteca abierta, el tiempo activo en pantalla, las interacciones, el uso del audiolibro y las acciones de tu cuaderno. El texto de tus anotaciones se guarda en este navegador.</p>
-        <a data-privacy target="_blank" rel="noopener noreferrer">Informaci�n sobre el uso de los datos</a>
+        <summary>Cómo se usan mis datos</summary>
+        <p>El registro de uso incluye el tiempo con la biblioteca abierta, el tiempo activo en pantalla, los clics, el uso de los audiolibros y las acciones del cuaderno. El texto de tus anotaciones queda en este navegador.</p>
+        <p>La planilla de análisis identifica la actividad con un código de participante, sin incluir tu nombre ni tu correo.</p>
+        <a data-privacy target="_blank" rel="noopener noreferrer">Leer el aviso sobre el uso de los datos</a>
       </details>
-    </form>`;
+      <button type="button" data-enter aria-controls="course-access-form" aria-expanded="false">Ingresar a la biblioteca</button>
+      <form id="course-access-form" class="course-access__form" hidden>
+        <label for="course-email">Correo registrado en la cursada</label>
+        <input id="course-email" type="email" autocomplete="email" required>
+        <label id="course-code-label" for="course-code" hidden>Código de acceso</label>
+        <input id="course-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" hidden>
+        <button type="submit">Enviar código</button>
+        <button type="button" class="course-access__reset" hidden>Usar otro correo o pedir otro código</button>
+        <p role="status" aria-live="polite"></p>
+      </form>
+    </section>`;
   panel.querySelector('[data-privacy]').href = import.meta.env.VITE_TEC_COURSE_PRIVACY_URL;
   document.body.prepend(panel);
   return panel;
@@ -69,6 +74,7 @@ function accessPanel() {
 export async function startCourse() {
   const panel = accessPanel();
   const form = panel.querySelector('form');
+  const enter = panel.querySelector('[data-enter]');
   const email = form.querySelector('#course-email');
   const code = form.querySelector('#course-code');
   const label = form.querySelector('#course-code-label');
@@ -77,6 +83,13 @@ export async function startCourse() {
   const reset = form.querySelector('[type="button"]');
   const root = document.getElementById('root');
   const checkRoster = async () => request('rest/v1/rpc/tec_course_identity', { token: await authorize() });
+
+  enter.addEventListener('click', () => {
+    const show = form.hidden;
+    form.hidden = !show;
+    enter.setAttribute('aria-expanded', String(show));
+    if (show) (code.hidden ? email : code).focus();
+  });
 
   let identity;
   let signedIn = false;
@@ -87,7 +100,7 @@ export async function startCourse() {
     if (session) identity = await checkRoster();
   } catch (error) {
     if ([401, 403].includes(error.status)) clearSession();
-    status.textContent = 'No se pudo verificar la sesi�n. Pod�s volver a ingresar.';
+    status.textContent = 'No se pudo verificar la sesión. Podés volver a ingresar.';
   } finally {
     submit.disabled = false;
   }
@@ -97,7 +110,7 @@ export async function startCourse() {
         code.hidden = label.hidden = reset.hidden = true;
         code.required = email.readOnly = false;
         code.value = status.textContent = '';
-        submit.textContent = 'Enviar c�digo';
+        submit.textContent = 'Enviar código';
         email.focus();
       });
       form.addEventListener('submit', async event => {
@@ -110,7 +123,7 @@ export async function startCourse() {
             code.hidden = label.hidden = reset.hidden = false;
             code.required = email.readOnly = true;
             submit.textContent = 'Ingresar';
-            status.textContent = 'Ingres� el c�digo que recibiste por correo.';
+            status.textContent = 'Ingresá el código que recibiste por correo.';
             code.focus();
           } else {
             const tokens = await request('auth/v1/verify', { body: { email: address, token: code.value.trim(), type: 'email' } });
@@ -124,8 +137,8 @@ export async function startCourse() {
         } catch {
           if (!code.hidden) clearSession();
           status.textContent = code.hidden
-            ? 'No se pudo enviar el c�digo. Revis� el correo de la cursada e intent� de nuevo.'
-            : 'No se pudo ingresar. Revis� el c�digo y que tu cuenta est� habilitada para la cursada.';
+            ? 'No se pudo enviar el código. Revisá el correo de la cursada e intentá de nuevo.'
+            : 'No se pudo ingresar. Revisá el código y que tu cuenta esté habilitada para la cursada.';
         } finally {
           submit.disabled = reset.disabled = false;
         }
@@ -136,7 +149,7 @@ export async function startCourse() {
   panel.remove();
   const accountBar = document.createElement('div');
   accountBar.className = 'course-account';
-  accountBar.innerHTML = '<button type="button">Cerrar sesi�n</button>';
+  accountBar.innerHTML = '<button type="button">Cerrar sesión</button>';
   root.before(accountBar);
   const close = accountBar.firstElementChild;
   window.addEventListener('pageshow', event => {
@@ -164,7 +177,7 @@ export async function startCourse() {
     recordCourseEvent('sign_out');
     await stop();
     try { await request('auth/v1/logout?scope=local', { token: session?.access }); }
-    catch { /* El cierre local tambi�n se completa sin conexi�n. */ }
+    catch { /* El cierre local también se completa sin conexión. */ }
     clearSession();
     location.reload();
   });
