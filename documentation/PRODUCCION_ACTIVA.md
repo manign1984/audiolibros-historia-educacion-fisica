@@ -12,7 +12,7 @@ Movimiento 7. Al regresar con Biblioteca o Atrás, la lectura se funde con su mi
 
 ## Biblioteca · Cartel de bienvenida al proyecto (20/12/2026)
 
-La portada pública presenta la bienvenida a la investigación sobre lectura, audiolibros y anotaciones. El cartel se muestra al abrir el inicio por primera vez en cada sesión de pestaña y se puede volver a abrir desde «Sobre el proyecto de investigación». El control «Cómo se usan mis datos» explica el alcance de esta etapa pública y los datos previstos para la cursada. El acceso con cuenta y la recopilación siguen en la PR #202. Próxima acción para el circuito de cursada: validar la instancia institucional y definir el uso de los registros para la investigación.
+La portada pública muestra las tres opciones acordadas: «Sí, deseo colaborar en la investigación», «No deseo colaborar en la investigación» y «Ya tengo usuario generado». «No deseo colaborar» da paso al catálogo. Las opciones con cuenta explican su disponibilidad mediante un aviso visible y se habilitan junto con el acceso institucional. El cartel se presenta una vez por sesión de pestaña y se puede volver a abrir desde «Sobre el proyecto de investigación». El alta y el registro de actividad están en la PR #202. Próxima acción: conectar la instancia institucional y validar el registro y el acceso con cuentas de prueba.
 
 ## Biblioteca · Expansión al abrir una miniatura (14/12/2026)
 
