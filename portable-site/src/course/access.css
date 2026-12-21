@@ -1,0 +1,94 @@
+.course-access {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 1.25rem;
+  color: #f5f5f8;
+  background: #0c0e15;
+  font-family: system-ui, sans-serif;
+}
+
+.course-access__card {
+  display: grid;
+  width: min(100%, 37rem);
+  box-sizing: border-box;
+  gap: .9rem;
+  border: 1px solid #424956;
+  border-radius: .75rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #161b26;
+}
+
+.course-access__card h1, .course-access__card p { margin: 0; }
+.course-access__card h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; }
+.course-access__card p { line-height: 1.5; }
+.course-access__brand, .course-access a { color: #c2f973; }
+.course-access__brand { font-weight: 650; }
+.course-access details p { margin: .6rem 0; }
+.course-access summary { cursor: pointer; padding-block: .25rem; }
+.course-access__form { display: grid; gap: .65rem; }
+.course-access__consent { display: flex; align-items: baseline; gap: .55rem; }
+.course-access__profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .7rem;
+  min-inline-size: 0;
+  border: 1px solid #424956;
+  border-radius: .4rem;
+  margin: 0;
+  padding: .8rem;
+}
+.course-access__profile legend { padding-inline: .35rem; font-weight: 700; }
+.course-access__profile p { grid-column: 1 / -1; }
+.course-access__profile label { display: grid; gap: .3rem; align-content: end; }
+.course-access [hidden] { display: none; }
+
+.course-access input, .course-access select, .course-access button, .course-account button {
+  font: inherit;
+  border-radius: .4rem;
+  padding: .6rem .8rem;
+}
+
+.course-access input, .course-access select {
+  border: 1px solid #878fa1;
+  background: #0c0e15;
+  color: #f5f5f8;
+  min-width: 0;
+}
+
+.course-access button, .course-account button {
+  color: #101815;
+  background: #c2f973;
+  border: 0;
+  cursor: pointer;
+}
+
+.course-access .course-access__reset {
+  background: #292f3d;
+  color: #f5f5f8;
+}
+
+.course-access :focus-visible, .course-account :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.course-account {
+  position: fixed;
+  z-index: 200;
+  inset: auto max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .4rem;
+  max-inline-size: calc(100% - 1.5rem);
+}
+
+.course-account button { font: 600 .875rem system-ui, sans-serif; }
+.course-account [role="status"]:not(:empty) {
+  flex-basis: 100%;
+  padding: .35rem .55rem;
+  color: #f5f5f8;
+  background: #161b26;
+}

@@ -41,6 +41,9 @@ jobs:
       - name: Test Melano academic text, timed captions and MP3 parts
         run: npm run test:melano
 
+      - name: Test course access and activity
+        run: node --test src/course/test-course.mjs
+
       - name: Test library catalog
         run: npm run test:library
 
@@ -91,3 +94,12 @@ jobs:
 
       - name: Validate emitted routes and references for GitHub Pages
         run: GITHUB_PAGES_BASE="/${GITHUB_REPOSITORY#*/}/" npm run validate:works -- --dist dist
+
+      - name: Build with course access enabled
+        env:
+          VITE_TEC_COURSE_URL: https://script.google.com/macros/s/course-fixture/exec
+        run: GITHUB_PAGES_BASE="/${GITHUB_REPOSITORY#*/}/" npm run build
+
+      - name: Verify all course page entrypoints were compiled
+        run: GITHUB_PAGES_BASE="/${GITHUB_REPOSITORY#*/}/" node src/course/verify-course-build.mjs
+

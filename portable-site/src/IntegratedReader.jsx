@@ -1,6 +1,7 @@
 'use client';
 
 import JourneyReadingEntry from './shared/JourneyReadingEntry.jsx';
+import { courseStorage, recordCourseEvent } from './course/telemetry.mjs';
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -40,7 +41,7 @@ const EMPTY_STATE = {
 function readStoredValue(key, fallback) {
   if (typeof window === 'undefined') return fallback;
   try {
-    const value = JSON.parse(window.localStorage.getItem(key));
+    const value = JSON.parse(courseStorage.getItem(key));
     return value ?? fallback;
   } catch {
     return fallback;
@@ -413,7 +414,7 @@ export default function IntegratedReader({ showToast, readingDocument, config, L
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(config.storage.notesKey, JSON.stringify(notes));
+      courseStorage.setItem(config.storage.notesKey, JSON.stringify(notes));
     } catch {
       // El lector sigue funcionando si el navegador bloquea el almacenamiento local.
     }
@@ -422,7 +423,7 @@ export default function IntegratedReader({ showToast, readingDocument, config, L
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        window.localStorage.setItem(config.storage.stateKey, JSON.stringify({
+        courseStorage.setItem(config.storage.stateKey, JSON.stringify({
           currentTime,
           playbackRate,
           volume,
@@ -592,6 +593,7 @@ export default function IntegratedReader({ showToast, readingDocument, config, L
         updatedAt: timestamp,
       }];
     });
+    recordCourseEvent(editor.noteId ? 'note_update' : 'note_create');
     notify(editor.noteId ? 'Nota actualizada' : 'Nota guardada en este dispositivo');
     closeNoteEditor(true);
   };
@@ -601,6 +603,7 @@ export default function IntegratedReader({ showToast, readingDocument, config, L
   const deleteNote = (note) => {
     if (!window.confirm('¿Eliminar esta nota? Esta acción no se puede deshacer.')) return;
     setNotes((current) => current.filter((item) => item.id !== note.id));
+    recordCourseEvent('note_delete');
     notify('Nota eliminada');
   };
 
@@ -824,7 +827,7 @@ export default function IntegratedReader({ showToast, readingDocument, config, L
   return (
     <>
       <Launcher
-        onOpen={() => setOpen(true)}
+        onOpen={() => { recordCourseEvent('reader_open'); setOpen(true); }}
         progress={readerProgress}
         noteCount={notes.length}
         readingDocument={readingDocument}

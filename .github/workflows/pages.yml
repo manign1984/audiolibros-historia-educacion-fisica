@@ -43,6 +43,8 @@ jobs:
         run: npm ci
 
       - name: Build static site
+        env:
+          VITE_TEC_COURSE_URL: https://script.google.com/macros/s/AKfycbxU88LqdW_T-1mXm6F0YjnP_3NYoyn_dnJCH4NbbgH5oAQiB9l7oWfdCfbEiCI0MwUq/exec
         run: GITHUB_PAGES_BASE="/${GITHUB_REPOSITORY#*/}/" npm run build
 
       - name: Validate works, integrity, routes and emitted references before upload

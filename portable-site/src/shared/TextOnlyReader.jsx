@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Download, FileText, NotebookPen, Pencil, Save, Search, Trash2, X } from 'lucide-react';
 import CanonicalReadingEntry from './CanonicalReadingEntry.jsx';
+import { courseStorage, recordCourseEvent } from '../course/telemetry.mjs';
 import { getChapters, normalizeNotes, paragraphsOf, preparePages, resolvePage, searchDocument } from './textOnlyReaderModel.js';
 import './text-only-reader.css';
 
 const retrieve = (key, fallback) => {
-  try { const raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
+  try { const raw = courseStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw); }
   catch { return fallback; }
 };
 
@@ -55,13 +56,13 @@ export default function TextOnlyReader({ config, showToast }) {
   }, [config.textUrl]);
 
   useEffect(() => {
-    try { localStorage.setItem(config.storage.notesKey, JSON.stringify(notes)); }
+    try { courseStorage.setItem(config.storage.notesKey, JSON.stringify(notes)); }
     catch { /* El cuaderno sigue disponible durante esta visita. */ }
   }, [notes, config.storage.notesKey]);
 
   useEffect(() => {
     if (!pages.length) return;
-    try { localStorage.setItem(config.storage.stateKey, JSON.stringify(safePage)); }
+    try { courseStorage.setItem(config.storage.stateKey, JSON.stringify(safePage)); }
     catch { /* El progreso se mantiene en memoria. */ }
   }, [safePage, pages.length, config.storage.stateKey]);
 
@@ -91,6 +92,7 @@ export default function TextOnlyReader({ config, showToast }) {
   const save = () => {
     const value = draft.trim();
     if (!value) return;
+    recordCourseEvent(editingId ? 'note_update' : 'note_create');
     if (editingId) {
       setNotes(previous => previous.map(note => note.id === editingId ? { ...note, text: value, updatedAt: new Date().toISOString() } : note));
       notify('Nota actualizada en este navegador');
@@ -109,6 +111,7 @@ export default function TextOnlyReader({ config, showToast }) {
   const remove = id => {
     setNotes(previous => previous.filter(note => note.id !== id));
     if (editingId === id) { setEditingId(null); setDraft(''); }
+    recordCourseEvent('note_delete');
     notify('Nota eliminada');
   };
   const exportText = () => download(
@@ -129,7 +132,7 @@ export default function TextOnlyReader({ config, showToast }) {
   return <>
     <div ref={openButton} className="text-only-entry">
       <CanonicalReadingEntry
-        onOpen={() => setOpen(true)}
+        onOpen={() => { recordCourseEvent('reader_open'); setOpen(true); }}
         progress={{ currentTime: 0, currentPage: safePage + 1 }}
         noteCount={notes.length}
         config={config}

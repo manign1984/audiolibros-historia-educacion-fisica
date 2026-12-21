@@ -6,6 +6,10 @@
 **Estado del catálogo:** corroborar siempre con `portable-site/src/biblioteca/catalog.js` y `portable-site/src/biblioteca/plannedWorks.js`.
 **Puerta técnica entre chats:** [Mapa operativo del lector integrado](MAPA_OPERATIVO_LECTOR_INTEGRADO.md). Es una guía de ubicación del código vigente, subordinada a las Directrices 3.0, no un segundo reglamento.
 
+## Biblioteca · Acceso de cursada y evaluación de uso 2027
+
+Rama `feature/acceso-cursada-2027`. Se implementa acceso por código de correo con matrícula, registro de uso del catálogo y los lectores, acceso público sin registro y colaboración optativa para visitantes. El cartel de la fase de cursada ofrece alta voluntaria, exploración sin cuenta e ingreso con una cuenta existente. El alta valida el correo, registra la conformidad y guarda el perfil. Las vistas de análisis utilizan el código de participante y un rango etario. El procedimiento y las métricas están en [Evaluación de uso 2027](EVALUACION_USO_2027.md). Apps Script administra el correo y registra la actividad en la planilla de evaluación. La planilla privada de matrícula y cuentas se administra desde Google Drive.
+
 ## Biblioteca · Regreso animado al catálogo (14/12/2026)
 
 Movimiento 7. Al regresar con Biblioteca o Atrás, la lectura se funde con su miniatura y se contrae hasta la tarjeta de origen en 760 ms. La entrada del historial conserva la búsqueda, el orden, el filtro y la posición de la tarjeta en la grilla o en Seguí donde dejaste. El efecto requiere soporte de transiciones entre documentos y de la API de navegación. Se respeta la preferencia de movimiento reducido y se conserva el enlace habitual para accesos directos.
