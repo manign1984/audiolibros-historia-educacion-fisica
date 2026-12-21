@@ -10,6 +10,10 @@
 
 Movimiento 7. Al regresar con Biblioteca o Atrás, la lectura se funde con su miniatura y se contrae hasta la tarjeta de origen en 760 ms. La entrada del historial conserva la búsqueda, el orden, el filtro y la posición de la tarjeta en la grilla o en Seguí donde dejaste. El efecto requiere soporte de transiciones entre documentos y de la API de navegación. Se respeta la preferencia de movimiento reducido y se conserva el enlace habitual para accesos directos.
 
+## Biblioteca · Cartel de bienvenida al proyecto (20/12/2026)
+
+La portada pública presenta la bienvenida a la investigación sobre lectura, audiolibros y anotaciones. El cartel se muestra al abrir el inicio por primera vez en cada sesión de pestaña y se puede volver a abrir desde «Sobre el proyecto de investigación». El control «Cómo se usan mis datos» explica el alcance de esta etapa pública y los datos previstos para la cursada. El acceso con cuenta y la recopilación siguen en la PR #202. Próxima acción para el circuito de cursada: validar la instancia institucional y definir el uso de los registros para la investigación.
+
 ## Biblioteca · Expansión al abrir una miniatura (14/12/2026)
 
 Movimiento 6. La miniatura elegida se expande sobre el catálogo y se funde con el inicio de la obra. Vite incorpora la transición entre documentos a las páginas de la biblioteca. Solo se activa al abrir el enlace de una miniatura cargada en la misma pestaña y con movimiento permitido. Se conserva la navegación normal si falta soporte. El regreso, los enlaces de progreso y el carrusel quedan fuera del efecto.
