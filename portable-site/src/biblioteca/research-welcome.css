@@ -46,3 +46,30 @@ html:has(.research-welcome[open]) { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.research-welcome__access { display: grid; gap: .55rem; }
+
+.research-welcome__access a,
+.research-welcome__secondary {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.research-welcome__secondary {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .6rem .8rem;
+  border: 1px solid #536075;
+  border-radius: .4rem;
+  background: transparent;
+  color: #f5f5f8;
+  font-weight: 650;
+}
+
+.research-welcome__availability { color: #d4d8e2; font-size: .875rem; }
+
+.research-welcome__secondary:disabled {
+  border-color: #424956;
+  color: #a9b0c0;
+}
