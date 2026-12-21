@@ -8,7 +8,7 @@
 
 ## Biblioteca · Acceso de cursada y evaluación de uso 2027
 
-Rama `feature/acceso-cursada-2027`. Se implementa acceso por código de correo con matrícula, registro de uso del catálogo y los lectores, acceso público sin registro y colaboración optativa para visitantes. El cartel de la fase de cursada ofrece alta voluntaria, exploración sin cuenta e ingreso con una cuenta existente. El alta valida el correo, registra la conformidad y guarda el perfil. Las vistas de análisis utilizan el código de participante y un rango etario. El procedimiento y las métricas están en [Evaluación de uso 2027](EVALUACION_USO_2027.md). La instancia de Supabase quedará bajo la administración del responsable del proyecto. Próximo paso operativo es crear el proyecto desde su propia cuenta y probar el ingreso por correo.
+Rama `feature/acceso-cursada-2027`. Se implementa acceso por código de correo con matrícula, registro de uso del catálogo y los lectores, acceso público sin registro y colaboración optativa para visitantes. El cartel de la fase de cursada ofrece alta voluntaria, exploración sin cuenta e ingreso con una cuenta existente. El alta valida el correo, registra la conformidad y guarda el perfil. Las vistas de análisis utilizan el código de participante y un rango etario. El procedimiento y las métricas están en [Evaluación de uso 2027](EVALUACION_USO_2027.md). Apps Script administra el correo y registra la actividad en la planilla de evaluación. La planilla privada de matrícula y cuentas se administra desde Google Drive.
 
 ## Biblioteca · Regreso animado al catálogo (14/12/2026)
 

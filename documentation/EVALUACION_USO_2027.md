@@ -10,7 +10,7 @@ La planilla «Datos desde página web» recibe los eventos y perfiles con el có
 
 ## Configuración del proyecto
 
-El código se conserva en `google-apps-script/Code.gs`. En el editor de Apps Script, agregá la propiedad `analysisSheet` con el ID de «Datos desde página web» y ejecutá `configurarBiblioteca` una vez desde un proyecto independiente administrado por el responsable. La función crea la planilla privada de matrícula y cuentas. Publicá el script como aplicación web, ejecutada por el propietario y disponible para cualquier visitante. En GitHub Pages, `VITE_TEC_COURSE_URL` es la URL pública `/exec`. Su ausencia deja disponibles las visitas públicas.
+El código se conserva en `google-apps-script/Code.gs`. En el editor de Apps Script, agregá la propiedad `analysisSheet` con el ID de «Datos desde página web» y ejecutá `configurarBiblioteca` una vez desde un proyecto independiente administrado por el responsable. La función crea la planilla privada de matrícula y cuentas. Publicá el script como aplicación web, ejecutada por el propietario y disponible para cualquier visitante. GitHub Pages toma la URL pública `/exec` de `VITE_TEC_COURSE_URL` en el flujo de publicación. Las visitas sin cuenta están disponibles en la biblioteca.
 
 ## Exportación para el TFI
 

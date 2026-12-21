@@ -12,9 +12,9 @@ function configurarBiblioteca() {
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('accounts')) return;
   const analysis = analysisBook_();
-  if (!analysis.getSheetByName('Eventos') || !analysis.getSheetByName('Perfiles')) throw new Error('Revis� las pesta�as de an�lisis.');
+  if (!analysis.getSheetByName('Eventos') || !analysis.getSheetByName('Perfiles')) throw new Error('Revisá las pestañas de análisis.');
   MailApp.getRemainingDailyQuota();
-  const book = SpreadsheetApp.create('Biblioteca +TEC � Matr�cula y cuentas privadas');
+  const book = SpreadsheetApp.create('Biblioteca +TEC · Matrícula y cuentas privadas');
   const roster = book.getSheets()[0].setName('Cursada');
   roster.appendRow(['email', 'commission']);
   book.insertSheet('Cuentas').appendRow(['email', 'participant_id', 'external_consent', 'first_name', 'last_name']);
@@ -149,8 +149,8 @@ function sendCode_(input, book, secret) {
   if (nonce) {
     try {
       MailApp.sendEmail({
-        to: email, name: 'Biblioteca Digital +TEC', subject: 'Tu c�digo de acceso a la Biblioteca +TEC',
-        body: 'Tu c�digo de acceso es ' + nonce + '. Vence en 10 minutos y se usa una sola vez. Si no lo solicitaste, pod�s ignorar este correo.',
+        to: email, name: 'Biblioteca Digital +TEC', subject: 'Tu código de acceso a la Biblioteca +TEC',
+        body: 'Tu código de acceso es ' + nonce + '. Vence en 10 minutos y se usa una sola vez. Si no lo solicitaste, podés ignorar este correo.',
       });
     } catch (error) {
       cache.remove(key);
@@ -230,7 +230,7 @@ function saveProfile_(participant, profile) {
   const sheet = analysisBook_().getSheetByName('Perfiles');
   const age = Number.isInteger(profile.age) && profile.age >= 0 && profile.age <= 125 ? profile.age : null;
   const band = age === null ? '' : age < 18 ? 'Menos de 18' : age < 25 ? '18 a 24' : age < 35 ? '25 a 34'
-    : age < 45 ? '35 a 44' : age < 55 ? '45 a 54' : '55 o m�s';
+    : age < 45 ? '35 a 44' : age < 55 ? '45 a 54' : '55 o más';
   const values = [participant, band,
     option_(profile.sex, ['female', 'male', 'intersex', 'other', 'prefer_not']),
     option_(profile.gender, ['woman', 'man', 'nonbinary', 'other', 'prefer_not']),
