@@ -17,16 +17,14 @@ test('la escucha mide segundos reales y excluye adelantos y retrocesos', () => {
   assert.equal(playbackInterval(previous, { wall: 2000, position: 5, rate: 1 }), 0);
 });
 
-test('Vite conserva las entradas p�blicas y protege las entradas configuradas', () => {
+test('Vite conserva las entradas públicas y protege las entradas configuradas', () => {
   const gate = courseGate();
   const html = '<script type="module" src="/src/orbuch/main.jsx"></script>';
   gate.configResolved({ env: {} });
   assert.equal(gate.transformIndexHtml.handler(html), html);
   assert.throws(() => gate.configResolved({ env: { VITE_TEC_COURSE_URL: 'https://example.test' } }));
   gate.configResolved({ env: {
-    VITE_TEC_COURSE_URL: 'https://example.test',
-    VITE_TEC_COURSE_KEY: 'sb_publishable_fixture',
-    VITE_TEC_COURSE_PRIVACY_URL: 'https://example.test/aviso',
+    VITE_TEC_COURSE_URL: 'https://script.google.com/macros/s/course-fixture/exec',
   } });
   const source = gate.transformIndexHtml.handler(html).match(/src="(.*?)"/)[1];
   assert.match(gate.load(gate.resolveId(source)), /startCourse\(\).then\(\(\) => import\("\/src\/orbuch\/main.jsx"\)/);
@@ -45,7 +43,7 @@ test('reintenta el mismo lote y mantiene cuadernos separados por cuenta', async 
   const batches = [];
   const stop = startTelemetry('cuenta-a', async batch => {
     batches.push(structuredClone(batch));
-    if (batches.length === 1) throw Error('sin conexi�n');
+    if (batches.length === 1) throw Error('sin conexión');
   });
   courseStorage.setItem('notes', 'cuaderno A');
   recordCourseEvent('note_create');

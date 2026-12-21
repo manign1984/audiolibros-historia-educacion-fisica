@@ -97,31 +97,9 @@ jobs:
 
       - name: Build with course access enabled
         env:
-          VITE_TEC_COURSE_URL: https://tec.example.test
-          VITE_TEC_COURSE_KEY: sb_publishable_fixture
-          VITE_TEC_COURSE_PRIVACY_URL: https://tec.example.test/privacy
+          VITE_TEC_COURSE_URL: https://script.google.com/macros/s/course-fixture/exec
         run: GITHUB_PAGES_BASE="/${GITHUB_REPOSITORY#*/}/" npm run build
 
       - name: Verify all course page entrypoints were compiled
         run: GITHUB_PAGES_BASE="/${GITHUB_REPOSITORY#*/}/" node src/course/verify-course-build.mjs
 
-  course-database:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: course-test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    steps:
-      - uses: actions/checkout@v6
-      - name: Test enrollment, access and event retries
-        env:
-          PGPASSWORD: course-test
-        run: psql -h localhost -U postgres -f supabase/test-course.sql

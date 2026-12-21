@@ -80,7 +80,7 @@ export function startTelemetry(userId, send) {
       delivered = true;
       events = events.filter(event => !sent.has(event.id));
       persist();
-    }).catch(() => { /* Reintentar con los mismos IDs en el pr�ximo env�o. */ })
+    }).catch(() => { /* Reintentar con los mismos IDs en el próximo envío. */ })
       .finally(() => { inFlight = undefined; })
       .then(() => delivered && events.length ? flush() : undefined);
     return inFlight;

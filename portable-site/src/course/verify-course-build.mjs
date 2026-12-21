@@ -12,6 +12,6 @@ for (const route of ['', ...workRegistry.map(work => work.path)]) {
     assert.ok(path.startsWith(`${base}assets/`), `Entrada fuera de BASE_URL: ${path}`);
     return readFile(resolve('dist', path.slice(base.length)), 'utf8');
   }));
-  assert.equal(sources.filter(js => js.includes('No se pudo abrir la biblioteca. Volv� a cargar la p�gina')).length, 1,
+  assert.equal(sources.filter(js => js.includes('No se pudo abrir la biblioteca. Volvé a cargar la página')).length, 1,
     `Falta el acceso de cursada en ${route || 'biblioteca'}`);
 }

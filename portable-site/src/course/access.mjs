@@ -3,40 +3,35 @@ import './access.css';
 
 const SESSION_KEY = 'tec:course-session';
 const endpoint = import.meta.env.VITE_TEC_COURSE_URL?.replace(/\/$/, '');
-const apiKey = import.meta.env.VITE_TEC_COURSE_KEY;
 let session;
-let expiration;
-let refreshing;
 
-async function request(path, { body, token, keepalive = false } = {}) {
-  const response = await fetch(`${endpoint}/${path}`, {
+async function request(action, { body, token, keepalive = false } = {}) {
+  const response = await fetch(endpoint, {
     method: 'POST',
-    headers: { apikey: apiKey, 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
-    body: JSON.stringify(body ?? {}),
+    // Apps Script redirects ContentService responses. A simple request avoids a CORS preflight.
+    body: JSON.stringify({ ...body, action, token }),
+    credentials: 'omit',
     keepalive,
-    signal: AbortSignal.timeout(10_000),
+    signal: AbortSignal.timeout(15_000),
   });
-  if (!response.ok) throw Object.assign(new Error('No se pudo completar la solicitud.'), { status: response.status });
-  return response.status === 204 ? null : response.json();
+  if (!response.ok) throw new Error('No se pudo completar la solicitud.');
+  const result = await response.json();
+  if (!result.ok) throw Object.assign(new Error('No se pudo completar la solicitud.'), { status: result.status });
+  return result.data;
 }
 
 function saveSession(tokens) {
-  session = { access: tokens.access_token, refresh: tokens.refresh_token, expires: Date.now() + tokens.expires_in * 1000 };
+  session = { access: tokens.token, expires: tokens.expires };
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
 }
 
-async function authorize() {
-  if (!session || Date.now() >= expiration) throw Object.assign(new Error('Sesión vencida'), { status: 401 });
-  if (session.expires - Date.now() > 30_000) return session.access;
-  refreshing ??= request('auth/v1/token?grant_type=refresh_token', { body: { refresh_token: session.refresh } })
-    .then(saveSession).finally(() => { refreshing = undefined; });
-  await refreshing;
+function authorize() {
+  if (!session?.access || Date.now() >= session.expires) throw Object.assign(new Error('Sesión vencida'), { status: 401 });
   return session.access;
 }
 
 function clearSession() {
   sessionStorage.removeItem(SESSION_KEY);
-  sessionStorage.removeItem(`${SESSION_KEY}:until`);
   session = undefined;
 }
 
@@ -53,7 +48,7 @@ function accessPanel(external, enrolled, publicUrl) {
         <summary>Cómo se usan mis datos</summary>
         <p>El registro de uso incluye el tiempo con la biblioteca abierta, el tiempo activo en pantalla, los clics, el uso de los audiolibros y las acciones del cuaderno. El texto de tus anotaciones queda en este navegador.</p>
         <p>La planilla de análisis identifica la actividad con un código de participante, sin incluir tu nombre ni tu correo.</p>
-        <a data-privacy target="_blank" rel="noopener noreferrer">Leer el aviso sobre el uso de los datos</a>
+        <p>El equipo del proyecto administra el registro. Los colaboradores externos pueden dejar de participar desde su cuenta. Podés escribir al equipo docente para consultar por tus datos.</p>
       </details>
       <form class="course-access__form">
         ${external ? externalProfileFields : ''}
@@ -61,14 +56,13 @@ function accessPanel(external, enrolled, publicUrl) {
         <input id="course-email" type="email" autocomplete="email" required>
         ${external ? '<label class="course-access__consent"><input name="consent" type="checkbox" required> Autorizo el uso de los datos de mi perfil y de mis registros de actividad para evaluar el proyecto.</label>' : ''}
         <label id="course-code-label" for="course-code" hidden>Código de acceso</label>
-        <input id="course-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" hidden>
+        <input id="course-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" hidden>
         <button type="submit">Enviar código</button>
         <button type="button" class="course-access__reset" hidden>Usar otro correo o pedir otro código</button>
         <p role="status" aria-live="polite"></p>
       </form>
       <a data-public>Explorar sin cuenta</a>
     </section>`;
-  panel.querySelector('[data-privacy]').href = import.meta.env.VITE_TEC_COURSE_PRIVACY_URL;
   panel.querySelector('[data-public]').href = publicUrl.href;
   document.body.prepend(panel);
   return panel;
@@ -133,19 +127,16 @@ export async function startCourse() {
   const enrolled = mode === 'cursada';
   const requested = external || enrolled || mode === 'ingresar';
   const audience = external ? 'external' : enrolled ? 'course' : undefined;
+  const loginMode = audience ?? 'existing';
   publicUrl.searchParams.delete('acceso');
-  const checkRoster = async () => request('rest/v1/rpc/tec_course_identity', { token: await authorize() });
+  const checkRoster = () => request('identity', { token: authorize() });
   let identity;
   try {
     session = JSON.parse(sessionStorage.getItem(SESSION_KEY));
-    expiration = Number(sessionStorage.getItem(`${SESSION_KEY}:until`));
     if (session) identity = await checkRoster();
-    if (audience && identity?.audience !== audience) {
-      identity = undefined;
-      clearSession();
-    }
-  } catch {
-    try { clearSession(); } catch { /* La visita pública sigue disponible. */ }
+    if (audience && identity?.audience !== audience) identity = undefined;
+  } catch (error) {
+    if ([401, 403].includes(error.status)) clearSession();
   }
   if (!identity && !requested) return;
 
@@ -161,11 +152,9 @@ export async function startCourse() {
     const status = form.querySelector('[role="status"]');
     const submit = form.querySelector('[type="submit"]');
     const reset = form.querySelector('[type="button"]');
-    let verified = false;
+
     await new Promise(resolve => {
       reset.addEventListener('click', () => {
-        if (verified) clearSession();
-        verified = false;
         code.hidden = label.hidden = reset.hidden = true;
         code.required = email.readOnly = false;
         code.value = status.textContent = '';
@@ -184,34 +173,24 @@ export async function startCourse() {
         const address = email.value.trim();
         try {
           if (code.hidden) {
-            await request('auth/v1/otp', { body: { email: address, create_user: external } });
+            await request('send', { body: { email: address, mode: loginMode } });
             code.hidden = label.hidden = reset.hidden = false;
             code.required = email.readOnly = true;
             submit.textContent = 'Ingresar';
-            status.textContent = 'Ingresá el código que recibiste por correo.';
+            status.textContent = 'Si el correo corresponde a este acceso, vas a recibir un código. Revisá también la carpeta de correo no deseado.';
             code.focus();
           } else {
-            if (!verified) {
-              const tokens = await request('auth/v1/verify', { body: { email: address, token: code.value.trim(), type: 'email' } });
-              expiration = Date.now() + 12 * 60 * 60 * 1000;
-              sessionStorage.setItem(`${SESSION_KEY}:until`, String(expiration));
-              saveSession(tokens);
-              verified = true;
-            }
-            identity = external
-              ? await request('rest/v1/rpc/tec_course_join_external', { token: await authorize(), body: registration })
-              : await checkRoster();
-            if (audience && identity?.audience !== audience) throw new Error('Modalidad incorrecta');
+            const result = await request('verify', {
+              body: { email: address, code: code.value.trim(), mode: loginMode, ...registration },
+            });
+            saveSession(result);
+            identity = result.identity;
             signedIn = true;
             resolve();
           }
         } catch (error) {
-          if (!code.hidden && (error.status === 401 || error.status === 403 || !external)) {
-            clearSession();
-            verified = false;
-          }
-          status.textContent = code.hidden ? 'No se pudo enviar el código. Revisá tu correo e intentá de nuevo.'
-            : verified ? 'No se pudo guardar el perfil. Revisá los datos y volvé a intentar.'
+          status.textContent = error.status === 429 ? 'Esperá un minuto antes de pedir otro código.'
+            : code.hidden ? 'No se pudo enviar el código. Revisá el correo y volvé a intentar.'
             : 'No se pudo ingresar. Revisá el código y usá el acceso que corresponda a tu cuenta.';
         } finally {
           submit.disabled = reset.disabled = false;
@@ -227,8 +206,9 @@ export async function startCourse() {
   accountBar.innerHTML = '<button type="button">Cerrar sesión</button>';
   root.before(accountBar);
   const close = accountBar.firstElementChild;
+  const currentToken = session.access;
   window.addEventListener('pageshow', event => {
-    if (!event.persisted || Number(sessionStorage.getItem(`${SESSION_KEY}:until`)) === expiration) return;
+    if (!event.persisted || JSON.parse(sessionStorage.getItem(SESSION_KEY))?.access === currentToken) return;
     root.hidden = true;
     root.inert = true;
     location.reload();
@@ -237,11 +217,13 @@ export async function startCourse() {
   const stop = startTelemetry(identity.id, async events => {
     if (withdrawn) return;
     try {
-      await request('rest/v1/rpc/tec_course_events', { token: await authorize(), body: { batch: events }, keepalive: true });
+      await request('events', { token: authorize(), body: { batch: events }, keepalive: true });
     } catch (error) {
       if ([401, 403].includes(error.status)) {
         clearSession();
-        location.reload();
+        const login = new URL(location.href);
+        login.searchParams.set('acceso', identity.audience === 'course' ? 'cursada' : 'ingresar');
+        location.replace(login);
       }
       throw error;
     }
@@ -253,7 +235,7 @@ export async function startCourse() {
     for (const audio of root.querySelectorAll('audio')) audio.pause();
     recordCourseEvent('sign_out');
     await stop();
-    try { await request('auth/v1/logout?scope=local', { token: session?.access }); }
+    try { await request('logout', { token: session?.access }); }
     catch { /* El cierre local también se completa sin conexión. */ }
     clearSession();
     location.reload();
@@ -269,7 +251,7 @@ export async function startCourse() {
     leave.addEventListener('click', async () => {
       leave.disabled = close.disabled = true;
       try {
-        await request('rest/v1/rpc/tec_course_leave_external', { token: await authorize() });
+        await request('withdraw', { token: authorize() });
         withdrawn = true;
       } catch {
         status.textContent = 'No se pudo guardar el cambio. Podés volver a intentarlo o cerrar tu sesión.';
