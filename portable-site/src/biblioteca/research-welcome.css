@@ -46,3 +46,15 @@ html:has(.research-welcome[open]) { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.research-welcome__access {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.2rem;
+}
+
+.research-welcome__access a {
+  color: #c2f973;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

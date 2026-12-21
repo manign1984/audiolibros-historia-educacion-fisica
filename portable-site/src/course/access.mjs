@@ -40,7 +40,7 @@ function clearSession() {
   session = undefined;
 }
 
-function accessPanel() {
+function accessPanel(external, publicUrl) {
   const panel = document.createElement('main');
   panel.className = 'course-access';
   panel.innerHTML = `
@@ -55,24 +55,48 @@ function accessPanel() {
         <p>La planilla de análisis identifica la actividad con un código de participante, sin incluir tu nombre ni tu correo.</p>
         <a data-privacy target="_blank" rel="noopener noreferrer">Leer el aviso sobre el uso de los datos</a>
       </details>
-      <button type="button" data-enter aria-controls="course-access-form" aria-expanded="false">Ingresar a la biblioteca</button>
+      <button type="button" data-enter aria-controls="course-access-form" aria-expanded="false">${external ? 'Colaborar con la evaluación' : 'Ingresar a la cursada'}</button>
       <form id="course-access-form" class="course-access__form" hidden>
-        <label for="course-email">Correo registrado en la cursada</label>
+        <label for="course-email">${external ? 'Tu correo electrónico' : 'Correo registrado en la cursada'}</label>
         <input id="course-email" type="email" autocomplete="email" required>
+        ${external ? '<label class="course-access__consent"><input type="checkbox" required> Autorizo el uso de mis registros de actividad para evaluar el proyecto.</label>' : ''}
         <label id="course-code-label" for="course-code" hidden>Código de acceso</label>
         <input id="course-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" hidden>
         <button type="submit">Enviar código</button>
         <button type="button" class="course-access__reset" hidden>Usar otro correo o pedir otro código</button>
         <p role="status" aria-live="polite"></p>
       </form>
+      <a data-public>Explorar sin cuenta</a>
     </section>`;
   panel.querySelector('[data-privacy]').href = import.meta.env.VITE_TEC_COURSE_PRIVACY_URL;
+  panel.querySelector('[data-public]').href = publicUrl.href;
   document.body.prepend(panel);
   return panel;
 }
 
 export async function startCourse() {
-  const panel = accessPanel();
+  const publicUrl = new URL(location.href);
+  const mode = publicUrl.searchParams.get('acceso');
+  const external = mode === 'colaborar';
+  const requested = external || mode === 'cursada';
+  const audience = external ? 'external' : 'course';
+  publicUrl.searchParams.delete('acceso');
+  const checkRoster = async () => request('rest/v1/rpc/tec_course_identity', { token: await authorize() });
+  let identity;
+  try {
+    session = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+    expiration = Number(sessionStorage.getItem(`${SESSION_KEY}:until`));
+    if (session) identity = await checkRoster();
+    if (requested && identity?.audience !== audience) {
+      identity = undefined;
+      clearSession();
+    }
+  } catch {
+    try { clearSession(); } catch { /* La visita pública sigue disponible. */ }
+  }
+  if (!identity && !requested) return;
+
+  const panel = accessPanel(external, publicUrl);
   const form = panel.querySelector('form');
   const enter = panel.querySelector('[data-enter]');
   const email = form.querySelector('#course-email');
@@ -82,7 +106,6 @@ export async function startCourse() {
   const submit = form.querySelector('[type="submit"]');
   const reset = form.querySelector('[type="button"]');
   const root = document.getElementById('root');
-  const checkRoster = async () => request('rest/v1/rpc/tec_course_identity', { token: await authorize() });
 
   enter.addEventListener('click', () => {
     const show = form.hidden;
@@ -91,19 +114,7 @@ export async function startCourse() {
     if (show) (code.hidden ? email : code).focus();
   });
 
-  let identity;
   let signedIn = false;
-  submit.disabled = true;
-  try {
-    session = JSON.parse(sessionStorage.getItem(SESSION_KEY));
-    expiration = Number(sessionStorage.getItem(`${SESSION_KEY}:until`));
-    if (session) identity = await checkRoster();
-  } catch (error) {
-    if ([401, 403].includes(error.status)) clearSession();
-    status.textContent = 'No se pudo verificar la sesión. Podés volver a ingresar.';
-  } finally {
-    submit.disabled = false;
-  }
   if (!identity) {
     await new Promise(resolve => {
       reset.addEventListener('click', () => {
@@ -119,7 +130,7 @@ export async function startCourse() {
         const address = email.value.trim();
         try {
           if (code.hidden) {
-            await request('auth/v1/otp', { body: { email: address, create_user: false } });
+            await request('auth/v1/otp', { body: { email: address, create_user: external } });
             code.hidden = label.hidden = reset.hidden = false;
             code.required = email.readOnly = true;
             submit.textContent = 'Ingresar';
@@ -130,15 +141,18 @@ export async function startCourse() {
             expiration = Date.now() + 12 * 60 * 60 * 1000;
             sessionStorage.setItem(`${SESSION_KEY}:until`, String(expiration));
             saveSession(tokens);
-            identity = await checkRoster();
+            identity = external
+              ? await request('rest/v1/rpc/tec_course_join_external', { token: await authorize() })
+              : await checkRoster();
+            if (identity?.audience !== audience) throw new Error('Modalidad incorrecta');
             signedIn = true;
             resolve();
           }
         } catch {
           if (!code.hidden) clearSession();
           status.textContent = code.hidden
-            ? 'No se pudo enviar el código. Revisá el correo de la cursada e intentá de nuevo.'
-            : 'No se pudo ingresar. Revisá el código y que tu cuenta esté habilitada para la cursada.';
+            ? 'No se pudo enviar el código. Revisá tu correo e intentá de nuevo.'
+            : 'No se pudo ingresar. Revisá el código y usá el acceso que corresponda a tu cuenta.';
         } finally {
           submit.disabled = reset.disabled = false;
         }
@@ -146,6 +160,7 @@ export async function startCourse() {
     });
   }
 
+  if (requested) history.replaceState(history.state, '', publicUrl);
   panel.remove();
   const accountBar = document.createElement('div');
   accountBar.className = 'course-account';
@@ -158,7 +173,9 @@ export async function startCourse() {
     root.inert = true;
     location.reload();
   });
-  const stop = startTelemetry(identity, async events => {
+  let withdrawn = false;
+  const stop = startTelemetry(identity.id, async events => {
+    if (withdrawn) return;
     try {
       await request('rest/v1/rpc/tec_course_events', { token: await authorize(), body: { batch: events }, keepalive: true });
     } catch (error) {
@@ -170,7 +187,7 @@ export async function startCourse() {
     }
   });
   if (signedIn) recordCourseEvent('sign_in');
-  close.addEventListener('click', async () => {
+  async function closeAccount() {
     close.disabled = true;
     root.inert = true;
     for (const audio of root.querySelectorAll('audio')) audio.pause();
@@ -180,5 +197,26 @@ export async function startCourse() {
     catch { /* El cierre local también se completa sin conexión. */ }
     clearSession();
     location.reload();
-  });
+  }
+  close.addEventListener('click', closeAccount);
+  if (identity.audience === 'external') {
+    const leave = document.createElement('button');
+    const status = document.createElement('span');
+    leave.type = 'button';
+    leave.textContent = 'Dejar de colaborar';
+    status.setAttribute('role', 'status');
+    accountBar.append(leave, status);
+    leave.addEventListener('click', async () => {
+      leave.disabled = close.disabled = true;
+      try {
+        await request('rest/v1/rpc/tec_course_leave_external', { token: await authorize() });
+        withdrawn = true;
+      } catch {
+        status.textContent = 'No se pudo guardar el cambio. Podés volver a intentarlo o cerrar tu sesión.';
+        leave.disabled = close.disabled = false;
+        return;
+      }
+      await closeAccount();
+    });
+  }
 }

@@ -6,12 +6,18 @@ revoke all on schema tec_course from public, anon, authenticated;
 create table tec_course.enrollment (
   user_id uuid primary key references auth.users(id) on delete restrict,
   participant_id uuid not null default gen_random_uuid() unique,
-  commission text not null check (char_length(commission) between 1 and 80),
+  commission text check (char_length(commission) between 1 and 80),
+  audience text not null default 'course' check (audience in ('course', 'external')),
+  consented_at timestamptz,
+  check ((audience = 'course' and commission is not null and consented_at is null)
+    or (audience = 'external' and commission is null and consented_at is not null)),
   active boolean not null default true
 );
 
 create table tec_course.activity (
   participant_id uuid not null references tec_course.enrollment(participant_id),
+  audience text not null check (audience in ('course', 'external')),
+  commission text,
   id uuid not null,
   visit uuid not null,
   view_id uuid not null,
@@ -39,34 +45,59 @@ alter table tec_course.activity enable row level security;
 revoke all on all tables in schema tec_course from public, anon, authenticated;
 
 create function public.tec_course_identity()
-returns uuid language plpgsql stable security definer
+returns jsonb language plpgsql stable security definer
 set search_path = '' as $$
-declare participant uuid;
+declare participant jsonb;
 begin
-  select participant_id into participant from tec_course.enrollment
+  select jsonb_build_object('id', participant_id, 'audience', audience, 'commission', commission)
+    into participant from tec_course.enrollment
     where user_id = auth.uid() and active;
   if participant is null then
-    raise insufficient_privilege using message = 'Cuenta sin matr�cula activa';
+    raise insufficient_privilege using message = 'Cuenta sin matrícula activa';
   end if;
   return participant;
 end;
 $$;
 
+create function public.tec_course_join_external()
+returns jsonb language plpgsql security definer
+set search_path = '' as $$
+begin
+  if not exists (select 1 from auth.users where id = auth.uid() and email_confirmed_at is not null) then
+    raise insufficient_privilege;
+  end if;
+  insert into tec_course.enrollment (user_id, audience, consented_at)
+  values (auth.uid(), 'external', statement_timestamp())
+  on conflict (user_id) do update set active = true, consented_at = statement_timestamp()
+    where tec_course.enrollment.audience = 'external';
+  if not found then raise insufficient_privilege; end if;
+  return public.tec_course_identity();
+end;
+$$;
+
+create function public.tec_course_leave_external()
+returns void language sql security definer
+set search_path = '' as $$
+  update tec_course.enrollment set active = false
+    where user_id = auth.uid() and audience = 'external';
+$$;
+
 create function public.tec_course_events(batch jsonb)
 returns void language plpgsql security definer
 set search_path = '' as $$
-declare participant uuid := public.tec_course_identity();
+declare identity jsonb := public.tec_course_identity();
 begin
   if batch is null or jsonb_typeof(batch) <> 'array' or jsonb_array_length(batch) not between 1 and 40 then
-    raise invalid_parameter_value using message = 'Lote inv�lido';
+    raise invalid_parameter_value using message = 'Lote inválido';
   end if;
   if pg_column_size(batch) > 32000 then
     raise invalid_parameter_value using message = 'Lote demasiado grande';
   end if;
   insert into tec_course.activity (
-    participant_id, id, visit, view_id, page, client_at, kind, action, ms, position_ms
+    participant_id, audience, commission, id, visit, view_id, page, client_at, kind, action, ms, position_ms
   )
-  select participant, id, visit, "view", page, "at", kind, action, ms, position_ms
+  select (identity->>'id')::uuid, identity->>'audience', identity->>'commission',
+    id, visit, "view", page, "at", kind, action, ms, position_ms
     from jsonb_to_recordset(batch) as row_data(
       id uuid, visit uuid, "view" uuid, page text, "at" timestamptz,
       kind text, action text, ms integer, position_ms integer
@@ -78,14 +109,17 @@ $$;
 
 revoke all on function public.tec_course_identity() from public, anon, authenticated;
 revoke all on function public.tec_course_events(jsonb) from public, anon, authenticated;
+revoke all on function public.tec_course_join_external() from public, anon, authenticated;
+revoke all on function public.tec_course_leave_external() from public, anon, authenticated;
 grant execute on function public.tec_course_identity() to authenticated;
 grant execute on function public.tec_course_events(jsonb) to authenticated;
+grant execute on function public.tec_course_join_external() to authenticated;
+grant execute on function public.tec_course_leave_external() to authenticated;
 
 create view tec_course.evaluation_export as
-select activity.participant_id, enrollment.commission, id, visit, view_id, page,
-  client_at, received_at, kind, action, ms, position_ms
-from tec_course.activity as activity
-join tec_course.enrollment as enrollment using (participant_id);
+select participant_id, commission, id, visit, view_id, page, client_at, received_at, kind, action,
+  ms, position_ms, audience
+from tec_course.activity;
 revoke all on tec_course.evaluation_export from public, anon, authenticated;
 
 commit;

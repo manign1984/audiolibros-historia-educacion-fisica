@@ -2,21 +2,21 @@
 create role anon;
 create role authenticated;
 create schema auth;
-create table auth.users (id uuid primary key);
+create table auth.users (id uuid primary key, email_confirmed_at timestamptz default statement_timestamp());
 create function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
 $$;
 \ir tec-course.sql
 
-insert into auth.users values ('00000000-0000-4000-8000-000000000001'), ('00000000-0000-4000-8000-000000000002');
+insert into auth.users (id) values ('00000000-0000-4000-8000-000000000001'), ('00000000-0000-4000-8000-000000000002');
 insert into tec_course.enrollment (user_id, commission)
-values ('00000000-0000-4000-8000-000000000001', 'Comisi�n de prueba');
+values ('00000000-0000-4000-8000-000000000001', 'Comisión de prueba');
 
 set role anon;
 do $$ begin
   begin
     perform public.tec_course_identity();
-    raise exception 'Una cuenta an�nima no debe entrar';
+    raise exception 'Una cuenta anónima no debe entrar';
   exception when insufficient_privilege then null; end;
 end $$;
 reset role;
@@ -26,12 +26,18 @@ set request.jwt.claim.sub = '00000000-0000-4000-8000-000000000002';
 do $$ begin
   begin
     perform public.tec_course_identity();
-    raise exception 'Una cuenta sin matr�cula no debe entrar';
+    raise exception 'Una cuenta sin matrícula no debe entrar';
   exception when insufficient_privilege then null; end;
 end $$;
 
 set request.jwt.claim.sub = '00000000-0000-4000-8000-000000000001';
 select public.tec_course_identity();
+do $$ begin
+  begin
+    perform public.tec_course_join_external();
+    raise exception 'Una matrícula de cursada no debe cambiar de modalidad';
+  exception when insufficient_privilege then null; end;
+end $$;
 do $$
 declare batch jsonb := jsonb_build_array(jsonb_build_object(
   'id', gen_random_uuid(), 'visit', gen_random_uuid(), 'view', gen_random_uuid(),
@@ -42,7 +48,18 @@ begin
   perform public.tec_course_events(batch);
   begin
     perform count(*) from tec_course.evaluation_export;
-    raise exception 'Un estudiante no debe poder leer la exportaci�n';
+    raise exception 'Un estudiante no debe poder leer la exportación';
+  exception when insufficient_privilege then null; end;
+end $$;
+set request.jwt.claim.sub = '00000000-0000-4000-8000-000000000002';
+do $$ begin
+  if (public.tec_course_join_external()->>'audience') <> 'external' then
+    raise exception 'La colaboración opcional requiere una cuenta externa';
+  end if;
+  perform public.tec_course_leave_external();
+  begin
+    perform public.tec_course_identity();
+    raise exception 'Salir de la colaboración debe suspender el registro';
   exception when insufficient_privilege then null; end;
 end $$;
 reset role;

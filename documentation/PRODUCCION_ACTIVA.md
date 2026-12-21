@@ -8,7 +8,7 @@
 
 ## Biblioteca · Acceso de cursada y evaluación de uso 2027
 
-Rama `feature/acceso-cursada-2027`. Se implementa acceso por código de correo con matrícula, registro de uso del catálogo y los lectores, y exportación con código de participante. El procedimiento y las métricas están en [Evaluación de uso 2027](EVALUACION_USO_2027.md). Próxima acción: vincular una instancia institucional de Supabase para validar el circuito con cuentas de prueba.
+Rama `feature/acceso-cursada-2027`. Se implementa acceso por código de correo con matrícula, registro de uso del catálogo y los lectores, acceso público sin registro y colaboración optativa para visitantes. La exportación identifica la modalidad y utiliza un código de participante. El procedimiento y las métricas están en [Evaluación de uso 2027](EVALUACION_USO_2027.md). Próxima acción: vincular una instancia institucional de Supabase para validar el circuito con cuentas de prueba.
 
 ## Biblioteca · Regreso animado al catálogo (14/12/2026)
 

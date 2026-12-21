@@ -287,7 +287,8 @@ export function ProjectFooter({ onOpenWelcome } = {}) {
 
 export default function LibraryHome() {
   const welcomeDialog = useRef(null);
-  const publicWelcome = !import.meta.env.VITE_TEC_COURSE_URL;
+  const publicWelcome = !courseAccount();
+  const enrollmentEnabled = Boolean(import.meta.env.VITE_TEC_COURSE_URL);
   const initialView = new URLSearchParams(window.location.search).get('vista');
   const [view, setView] = useState(['explore', 'list'].includes(initialView) ? initialView : 'home');
   const [point] = useState(returnPoint);
@@ -369,7 +370,7 @@ export default function LibraryHome() {
       </section>
     </div>
   </main><ProjectFooter onOpenWelcome={publicWelcome ? () => welcomeDialog.current.showModal() : undefined} />
-    {publicWelcome && <ResearchWelcome dialogRef={welcomeDialog} />}<div className={`toast ${notice ? 'is-visible' : ''}`} role="status" aria-live="polite">{notice}</div></div>;
+    {publicWelcome && <ResearchWelcome dialogRef={welcomeDialog} enrollmentEnabled={enrollmentEnabled} />}<div className={`toast ${notice ? 'is-visible' : ''}`} role="status" aria-live="polite">{notice}</div></div>;
 }
 
 export function WorkPage({ entry }) {
