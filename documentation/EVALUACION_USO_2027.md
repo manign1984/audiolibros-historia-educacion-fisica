@@ -1,6 +1,6 @@
 # Acceso de cursada y datos de uso · 2027
 
-La configuración de cursada envuelve los puntos de entrada de Vite. La navegación pública funciona sin cuenta. El enlace de cursada usa `?acceso=cursada` y exige una cuenta matriculada. El enlace para visitantes usa `?acceso=colaborar`, explica el registro y solicita autorización antes de activar la cuenta externa. GitHub Pages sigue sirviendo archivos estáticos públicos. El login controla el ingreso a la interfaz y el servidor verifica que la matrícula o la colaboración externa sigan activas antes de aceptar eventos. Para restringir también archivos HTML, audios y documentos por URL, se necesitaría alojarlos detrás de un servidor con autenticación.
+La configuración de cursada envuelve los puntos de entrada de Vite. La navegación pública funciona sin cuenta. El enlace de cursada usa `?acceso=cursada` y exige una cuenta matriculada. El cartel ofrece colaborar, explorar sin registro o ingresar con una cuenta existente. El alta de visitantes usa `?acceso=colaborar`. Las cuentas existentes, sean de cursada o externas, usan `?acceso=ingresar`. El enlace `?acceso=cursada` sigue disponible para el aula virtual. GitHub Pages sigue sirviendo archivos estáticos públicos. El login controla el ingreso a la interfaz y el servidor verifica que la matrícula o la colaboración externa sigan activas antes de aceptar eventos. Para restringir también archivos HTML, audios y documentos por URL, se necesitaría alojarlos detrás de un servidor con autenticación.
 
 ## Activación
 
@@ -18,6 +18,12 @@ La configuración de cursada envuelve los puntos de entrada de Vite. La navegaci
 Documentación del servicio [acceso con código por correo](https://supabase.com/docs/guides/auth/auth-email-passwordless) y [claves de API](https://supabase.com/docs/guides/api/api-keys).
 
 La cuenta externa puede cerrar sesión o elegir «Dejar de colaborar». Esta última opción desactiva la recepción de nuevos eventos para esa cuenta. Las cuentas de la cursada no pueden convertirse en colaboradoras mediante autoinscripción.
+
+## Alta voluntaria y perfil
+
+El alta solicita nombre, apellido, correo y autorización expresa. Edad, sexo, identidad de género, institución, carrera y motivo principal de la visita son opcionales. Los datos se escriben después de confirmar el correo. El alta de colaboración y el guardado del perfil son una sola operación de base de datos.
+
+La vista privada `tec_course.evaluation_profiles` usa el mismo código de participante que el registro de eventos. Contiene rango etario, sexo, género, institución, carrera y motivo de uso. El nombre, apellido y correo quedan fuera de la vista. La institución y la carrera se declaran en texto libre, por lo que el equipo debe revisar estas columnas antes de compartir los datos. Para el uso de códigos en sexo, género y motivo, consultar las opciones del formulario.
 
 ## Exportación para el TFI
 

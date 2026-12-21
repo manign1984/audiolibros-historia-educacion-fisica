@@ -40,7 +40,7 @@ function clearSession() {
   session = undefined;
 }
 
-function accessPanel(external, publicUrl) {
+function accessPanel(external, enrolled, publicUrl) {
   const panel = document.createElement('main');
   panel.className = 'course-access';
   panel.innerHTML = `
@@ -55,11 +55,11 @@ function accessPanel(external, publicUrl) {
         <p>La planilla de análisis identifica la actividad con un código de participante, sin incluir tu nombre ni tu correo.</p>
         <a data-privacy target="_blank" rel="noopener noreferrer">Leer el aviso sobre el uso de los datos</a>
       </details>
-      <button type="button" data-enter aria-controls="course-access-form" aria-expanded="false">${external ? 'Colaborar con la evaluación' : 'Ingresar a la cursada'}</button>
-      <form id="course-access-form" class="course-access__form" hidden>
-        <label for="course-email">${external ? 'Tu correo electrónico' : 'Correo registrado en la cursada'}</label>
+      <form class="course-access__form">
+        ${external ? externalProfileFields : ''}
+        <label for="course-email">${enrolled ? 'Correo registrado en la cursada' : 'Tu correo electrónico'}</label>
         <input id="course-email" type="email" autocomplete="email" required>
-        ${external ? '<label class="course-access__consent"><input type="checkbox" required> Autorizo el uso de mis registros de actividad para evaluar el proyecto.</label>' : ''}
+        ${external ? '<label class="course-access__consent"><input name="consent" type="checkbox" required> Autorizo el uso de los datos de mi perfil y de mis registros de actividad para evaluar el proyecto.</label>' : ''}
         <label id="course-code-label" for="course-code" hidden>Código de acceso</label>
         <input id="course-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" hidden>
         <button type="submit">Enviar código</button>
@@ -74,12 +74,65 @@ function accessPanel(external, publicUrl) {
   return panel;
 }
 
+const externalProfileFields = `
+  <fieldset class="course-access__profile">
+    <legend>Datos para colaborar</legend>
+    <p>El nombre, el apellido y el correo se usan para crear tu cuenta. Los demás datos son opcionales y ayudan a conocer quiénes usan la biblioteca.</p>
+    <label>Nombre <input name="first_name" autocomplete="given-name" maxlength="100" required></label>
+    <label>Apellido <input name="last_name" autocomplete="family-name" maxlength="100" required></label>
+    <label>Edad en años <input name="age" type="number" inputmode="numeric" min="0" max="125" step="1"></label>
+    <label>Sexo
+      <select name="sex">
+        <option value="">Elegir (opcional)</option>
+        <option value="female">Femenino</option>
+        <option value="male">Masculino</option>
+        <option value="intersex">Intersexual</option>
+        <option value="other">Otra respuesta</option>
+        <option value="prefer_not">Prefiero no responder</option>
+      </select>
+    </label>
+    <label>Identidad de género
+      <select name="gender">
+        <option value="">Elegir (opcional)</option>
+        <option value="woman">Mujer</option>
+        <option value="man">Varón</option>
+        <option value="nonbinary">No binaria</option>
+        <option value="other">Otra identidad</option>
+        <option value="prefer_not">Prefiero no responder</option>
+      </select>
+    </label>
+    <label>¿Dónde estudiás? <input name="study_institution" maxlength="160"></label>
+    <label>¿Qué estudiás? <input name="study_program" maxlength="160"></label>
+    <label>¿Cuál es el motivo principal de tu visita?
+      <select name="visit_purpose">
+        <option value="">Elegir (opcional)</option>
+        <option value="study">Estudio</option>
+        <option value="teaching">Docencia</option>
+        <option value="research">Investigación</option>
+        <option value="personal">Interés personal</option>
+        <option value="other">Otro motivo</option>
+        <option value="prefer_not">Prefiero no responder</option>
+      </select>
+    </label>
+  </fieldset>`;
+
+function registrationProfile(form) {
+  const fields = new FormData(form);
+  const profile = {};
+  for (const name of ['first_name', 'last_name', 'age', 'sex', 'gender', 'study_institution', 'study_program', 'visit_purpose']) {
+    const value = fields.get(name)?.trim();
+    if (value) profile[name] = name === 'age' ? Number(value) : value;
+  }
+  return { profile, consent: fields.has('consent') };
+}
+
 export async function startCourse() {
   const publicUrl = new URL(location.href);
   const mode = publicUrl.searchParams.get('acceso');
   const external = mode === 'colaborar';
-  const requested = external || mode === 'cursada';
-  const audience = external ? 'external' : 'course';
+  const enrolled = mode === 'cursada';
+  const requested = external || enrolled || mode === 'ingresar';
+  const audience = external ? 'external' : enrolled ? 'course' : undefined;
   publicUrl.searchParams.delete('acceso');
   const checkRoster = async () => request('rest/v1/rpc/tec_course_identity', { token: await authorize() });
   let identity;
@@ -87,7 +140,7 @@ export async function startCourse() {
     session = JSON.parse(sessionStorage.getItem(SESSION_KEY));
     expiration = Number(sessionStorage.getItem(`${SESSION_KEY}:until`));
     if (session) identity = await checkRoster();
-    if (requested && identity?.audience !== audience) {
+    if (audience && identity?.audience !== audience) {
       identity = undefined;
       clearSession();
     }
@@ -96,28 +149,23 @@ export async function startCourse() {
   }
   if (!identity && !requested) return;
 
-  const panel = accessPanel(external, publicUrl);
-  const form = panel.querySelector('form');
-  const enter = panel.querySelector('[data-enter]');
-  const email = form.querySelector('#course-email');
-  const code = form.querySelector('#course-code');
-  const label = form.querySelector('#course-code-label');
-  const status = form.querySelector('[role="status"]');
-  const submit = form.querySelector('[type="submit"]');
-  const reset = form.querySelector('[type="button"]');
   const root = document.getElementById('root');
-
-  enter.addEventListener('click', () => {
-    const show = form.hidden;
-    form.hidden = !show;
-    enter.setAttribute('aria-expanded', String(show));
-    if (show) (code.hidden ? email : code).focus();
-  });
-
+  let panel;
   let signedIn = false;
   if (!identity) {
+    panel = accessPanel(external, enrolled, publicUrl);
+    const form = panel.querySelector('form');
+    const email = form.querySelector('#course-email');
+    const code = form.querySelector('#course-code');
+    const label = form.querySelector('#course-code-label');
+    const status = form.querySelector('[role="status"]');
+    const submit = form.querySelector('[type="submit"]');
+    const reset = form.querySelector('[type="button"]');
+    let verified = false;
     await new Promise(resolve => {
       reset.addEventListener('click', () => {
+        if (verified) clearSession();
+        verified = false;
         code.hidden = label.hidden = reset.hidden = true;
         code.required = email.readOnly = false;
         code.value = status.textContent = '';
@@ -126,6 +174,12 @@ export async function startCourse() {
       });
       form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (!form.reportValidity()) return;
+        const registration = external ? registrationProfile(form) : undefined;
+        if (external && (!registration.profile.first_name || !registration.profile.last_name)) {
+          status.textContent = 'Completá tu nombre y apellido.';
+          return;
+        }
         submit.disabled = reset.disabled = true;
         const address = email.value.trim();
         try {
@@ -137,21 +191,27 @@ export async function startCourse() {
             status.textContent = 'Ingresá el código que recibiste por correo.';
             code.focus();
           } else {
-            const tokens = await request('auth/v1/verify', { body: { email: address, token: code.value.trim(), type: 'email' } });
-            expiration = Date.now() + 12 * 60 * 60 * 1000;
-            sessionStorage.setItem(`${SESSION_KEY}:until`, String(expiration));
-            saveSession(tokens);
+            if (!verified) {
+              const tokens = await request('auth/v1/verify', { body: { email: address, token: code.value.trim(), type: 'email' } });
+              expiration = Date.now() + 12 * 60 * 60 * 1000;
+              sessionStorage.setItem(`${SESSION_KEY}:until`, String(expiration));
+              saveSession(tokens);
+              verified = true;
+            }
             identity = external
-              ? await request('rest/v1/rpc/tec_course_join_external', { token: await authorize() })
+              ? await request('rest/v1/rpc/tec_course_join_external', { token: await authorize(), body: registration })
               : await checkRoster();
-            if (identity?.audience !== audience) throw new Error('Modalidad incorrecta');
+            if (audience && identity?.audience !== audience) throw new Error('Modalidad incorrecta');
             signedIn = true;
             resolve();
           }
-        } catch {
-          if (!code.hidden) clearSession();
-          status.textContent = code.hidden
-            ? 'No se pudo enviar el código. Revisá tu correo e intentá de nuevo.'
+        } catch (error) {
+          if (!code.hidden && (error.status === 401 || error.status === 403 || !external)) {
+            clearSession();
+            verified = false;
+          }
+          status.textContent = code.hidden ? 'No se pudo enviar el código. Revisá tu correo e intentá de nuevo.'
+            : verified ? 'No se pudo guardar el perfil. Revisá los datos y volvé a intentar.'
             : 'No se pudo ingresar. Revisá el código y usá el acceso que corresponda a tu cuenta.';
         } finally {
           submit.disabled = reset.disabled = false;
@@ -161,7 +221,7 @@ export async function startCourse() {
   }
 
   if (requested) history.replaceState(history.state, '', publicUrl);
-  panel.remove();
+  panel?.remove();
   const accountBar = document.createElement('div');
   accountBar.className = 'course-account';
   accountBar.innerHTML = '<button type="button">Cerrar sesión</button>';

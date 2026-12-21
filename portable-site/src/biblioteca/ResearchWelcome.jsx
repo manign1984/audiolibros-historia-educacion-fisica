@@ -38,16 +38,19 @@ export default function ResearchWelcome({ dialogRef, enrollmentEnabled }) {
         <summary>Cómo se usan mis datos</summary>
         <p>Estudiantes de la asignatura ingresan con la cuenta de cursada. Si visitás la biblioteca por tu cuenta, podés explorarla libremente y elegir si querés colaborar con la evaluación.{!enrollmentEnabled && ' El registro de actividad todavía no está activo.'}</p>
         <p>El registro de uso abarca el tiempo de actividad, los clics, la reproducción de audiolibros y las acciones del cuaderno. La planilla de análisis identificará la actividad con un código de participante, sin incluir tu nombre ni tu correo. El texto de tus anotaciones queda en el navegador.</p>
+        {enrollmentEnabled && <p>Si elegís colaborar, podés completar un perfil. Tu nombre y tu correo quedan fuera de la planilla de análisis. La edad se analiza por rangos.</p>}
       </details>
-      <form method="dialog">
-        <button type="submit" className="research-welcome__enter">{enrollmentEnabled ? 'Explorar sin cuenta' : 'Ingresar a la biblioteca'}</button>
-      </form>
-      {enrollmentEnabled && (
-        <nav className="research-welcome__access" aria-label="Opciones de acceso con cuenta">
-          <a href="?acceso=cursada">Ingresar a la cursada</a>
-          <a href="?acceso=colaborar">Colaborar con la evaluación</a>
-        </nav>
-      )}
+      <nav className="research-welcome__access" aria-label="Opciones para participar en la investigación">
+        {enrollmentEnabled && (
+          <a href="?acceso=colaborar" className="research-welcome__enter">Sí, deseo colaborar en la investigación</a>
+        )}
+        <form method="dialog">
+          <button type="submit" className={enrollmentEnabled ? 'research-welcome__secondary' : 'research-welcome__enter'}>
+            {enrollmentEnabled ? 'No deseo colaborar en la investigación' : 'Ingresar a la biblioteca'}
+          </button>
+        </form>
+        {enrollmentEnabled && <a href="?acceso=ingresar" className="research-welcome__secondary">Ya tengo usuario generado</a>}
+      </nav>
     </dialog>
   );
 }
