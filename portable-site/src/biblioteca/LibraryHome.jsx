@@ -4,6 +4,7 @@ import { catalog, workRegistry, programGroups, filterCatalog, resolveSitePath, c
 import { formatDuration, readList, readProgress, saveList } from './libraryState.js';
 
 import { returnPoint } from './coverTransition.js';
+import ResearchWelcome from './ResearchWelcome.jsx';
 import { courseAccount, courseStorage, recordCourseEvent } from '../course/telemetry.mjs';
 
 const base = import.meta.env.BASE_URL;
@@ -280,11 +281,13 @@ function Hero({ saved, toggle }) {
   </section>;
 }
 
-export function ProjectFooter() {
-  return <><section id="proyecto" className="project-section library-shell"><div><p className="eyebrow">UN PROYECTO +TEC · UNAHUR</p><h2>Otra forma de entrar<br />en la historia.</h2></div><div><p>Una biblioteca para leer, escuchar y volver a pensar la Educación Física. Cada recorrido reúne el texto, su autor y su contexto histórico, para acompañar el estudio a tu ritmo.</p></div></section><footer className="library-footer library-shell"><Brand /><p>Historia de la Educación y de la Educación Física</p><a href="#top">Volver arriba ↑</a></footer></>;
+export function ProjectFooter({ onOpenWelcome } = {}) {
+  return <><section id="proyecto" className="project-section library-shell"><div><p className="eyebrow">UN PROYECTO +TEC · UNAHUR</p><h2>Otra forma de entrar<br />en la historia.</h2></div><div><p>Una biblioteca para leer, escuchar y volver a pensar la Educación Física. Cada recorrido reúne el texto, su autor y su contexto histórico, para acompañar el estudio a tu ritmo.</p>{onOpenWelcome && <button type="button" className="project-welcome-link" aria-haspopup="dialog" onClick={onOpenWelcome}>Sobre el proyecto de investigación</button>}</div></section><footer className="library-footer library-shell"><Brand /><p>Historia de la Educación y de la Educación Física</p><a href="#top">Volver arriba ↑</a></footer></>;
 }
 
 export default function LibraryHome() {
+  const welcomeDialog = useRef(null);
+  const publicWelcome = !import.meta.env.VITE_TEC_COURSE_URL;
   const initialView = new URLSearchParams(window.location.search).get('vista');
   const [view, setView] = useState(['explore', 'list'].includes(initialView) ? initialView : 'home');
   const [point] = useState(returnPoint);
@@ -365,7 +368,8 @@ export default function LibraryHome() {
         })}
       </section>
     </div>
-  </main><ProjectFooter /><div className={`toast ${notice ? 'is-visible' : ''}`} role="status" aria-live="polite">{notice}</div></div>;
+  </main><ProjectFooter onOpenWelcome={publicWelcome ? () => welcomeDialog.current.showModal() : undefined} />
+    {publicWelcome && <ResearchWelcome dialogRef={welcomeDialog} />}<div className={`toast ${notice ? 'is-visible' : ''}`} role="status" aria-live="polite">{notice}</div></div>;
 }
 
 export function WorkPage({ entry }) {
