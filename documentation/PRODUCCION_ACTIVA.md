@@ -12,7 +12,7 @@ Movimiento 7. Al regresar con Biblioteca o Atrás, la lectura se funde con su mi
 
 ## Biblioteca · Cartel de bienvenida al proyecto (20/12/2026)
 
-La portada pública muestra las tres opciones acordadas: «Sí, deseo colaborar en la investigación», «No deseo colaborar en la investigación» y «Ya tengo usuario generado». «No deseo colaborar» da paso al catálogo. Las opciones con cuenta explican su disponibilidad mediante un aviso visible y se habilitan junto con el acceso institucional. El cartel se presenta una vez por sesión de pestaña y se puede volver a abrir desde «Sobre el proyecto de investigación». El alta y el registro de actividad están en la PR #202. Próxima acción: conectar la instancia institucional y validar el registro y el acceso con cuentas de prueba.
+La portada pública muestra las tres opciones acordadas con el mismo peso visual. «No deseo colaborar» da paso al catálogo. Antes de habilitar las cuentas, se muestra un aviso de disponibilidad. El cartel se presenta una vez por sesión de pestaña y se puede volver a abrir desde «Sobre el proyecto de investigación». El alta y el registro de actividad están en la PR #202. Para activarlos, el responsable del proyecto utiliza un servicio de cuentas bajo su propia administración.
 
 ## Biblioteca · Expansión al abrir una miniatura (14/12/2026)
 
