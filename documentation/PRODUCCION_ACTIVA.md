@@ -8,7 +8,7 @@
 
 ## Biblioteca · Acceso de cursada y evaluación de uso 2027
 
-Rama `feature/acceso-cursada-2027`. Se implementa acceso por código de correo con matrícula, registro de uso del catálogo y los lectores, acceso público sin registro y colaboración optativa para visitantes. El cartel de la fase de cursada ofrece alta voluntaria, exploración sin cuenta e ingreso con una cuenta existente. El alta valida el correo, registra la conformidad y guarda el perfil. Las vistas de análisis utilizan el código de participante y un rango etario. El procedimiento y las métricas están en [Evaluación de uso 2027](EVALUACION_USO_2027.md). Próxima acción: vincular una instancia institucional de Supabase para validar el circuito con cuentas de prueba.
+Rama `feature/acceso-cursada-2027`. Se implementa acceso por código de correo con matrícula, registro de uso del catálogo y los lectores, acceso público sin registro y colaboración optativa para visitantes. El cartel de la fase de cursada ofrece alta voluntaria, exploración sin cuenta e ingreso con una cuenta existente. El alta valida el correo, registra la conformidad y guarda el perfil. Las vistas de análisis utilizan el código de participante y un rango etario. El procedimiento y las métricas están en [Evaluación de uso 2027](EVALUACION_USO_2027.md). La instancia de Supabase quedará bajo la administración del responsable del proyecto. Próximo paso operativo es crear el proyecto desde su propia cuenta y probar el ingreso por correo.
 
 ## Biblioteca · Regreso animado al catálogo (14/12/2026)
 
@@ -16,7 +16,7 @@ Movimiento 7. Al regresar con Biblioteca o Atrás, la lectura se funde con su mi
 
 ## Biblioteca · Cartel de bienvenida al proyecto (20/12/2026)
 
-La portada pública muestra las tres opciones acordadas: «Sí, deseo colaborar en la investigación», «No deseo colaborar en la investigación» y «Ya tengo usuario generado». «No deseo colaborar» da paso al catálogo. Las opciones con cuenta explican su disponibilidad mediante un aviso visible y se habilitan junto con el acceso institucional. El cartel se presenta una vez por sesión de pestaña y se puede volver a abrir desde «Sobre el proyecto de investigación». El alta y el registro de actividad están en la PR #202. Próxima acción: conectar la instancia institucional y validar el registro y el acceso con cuentas de prueba.
+La portada pública muestra las tres opciones acordadas con el mismo peso visual. «No deseo colaborar» da paso al catálogo. Antes de habilitar las cuentas, se muestra un aviso de disponibilidad. El cartel se presenta una vez por sesión de pestaña y se puede volver a abrir desde «Sobre el proyecto de investigación». El alta y el registro de actividad están en la PR #202. Para activarlos, el responsable del proyecto utiliza un servicio de cuentas bajo su propia administración.
 
 ## Biblioteca · Expansión al abrir una miniatura (14/12/2026)
 

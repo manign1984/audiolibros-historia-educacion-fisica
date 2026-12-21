@@ -4,18 +4,18 @@ La configuración de cursada envuelve los puntos de entrada de Vite. La navegaci
 
 ## Activación
 
-1. En el proyecto institucional de Supabase, aplica `supabase/tec-course.sql` una vez. Habilita Email OTP, sustituye el enlace por `{{ .Token }}` en la plantilla de acceso y configura un remitente SMTP para la comisión. Habilitá el registro por correo para la modalidad externa. Creá las cuentas de cursada desde el padrón institucional. El enlace de cursada no crea cuentas.
-2. Para cada cuenta ya creada, agrega su UUID de Auth y comisión a `tec_course.enrollment` desde el editor SQL. Ejemplo con marcadores, a reemplazar dentro del proyecto institucional:
+1. Creá `biblioteca-tec` en la cuenta de Supabase del responsable del proyecto y aplicá `supabase/tec-course.sql` una vez. En Auth, habilitá el registro por correo y prepará la plantilla con `{{ .Token }}` para el código de acceso. El envío predeterminado permite probar con el correo administrador. Para llegar a estudiantes y visitantes, conectá un remitente SMTP administrado por el proyecto.
+2. Para cada cuenta ya creada, agrega su UUID de Auth y comisión a `tec_course.enrollment` desde el editor SQL. Ejemplo con marcadores, a reemplazar dentro del proyecto propio:
 
    ```sql
    insert into tec_course.enrollment (user_id, commission)
    values ('UUID-DE-AUTH', 'Comisión 2027');
    ```
 
-3. Configura las variables del repositorio de GitHub `VITE_TEC_COURSE_URL`, `VITE_TEC_COURSE_KEY` y `VITE_TEC_COURSE_PRIVACY_URL` con el endpoint HTTPS, la clave **publicable** `sb_publishable_…` y el enlace HTTPS al aviso para estudiantes. Para prueba local, las mismas variables se pueden colocar en `portable-site/.env.local`. Las tres son parámetros públicos. Mantén claves secretas y el padrón exclusivamente en la administración institucional. Las tres variables vacías mantienen el sitio público. Una configuración parcial interrumpe la compilación.
+3. Configura las variables del repositorio de GitHub `VITE_TEC_COURSE_URL`, `VITE_TEC_COURSE_KEY` y `VITE_TEC_COURSE_PRIVACY_URL` con el endpoint HTTPS, la clave **publicable** `sb_publishable_…` y el enlace HTTPS al aviso para estudiantes. Para prueba local, las mismas variables se pueden colocar en `portable-site/.env.local`. Las tres son parámetros públicos. Guardá las credenciales privadas y el padrón en el acceso administrativo del proyecto. Las tres variables vacías mantienen el sitio público. Una configuración parcial interrumpe la compilación.
 4. Con una cuenta de prueba habilitada y otra sin matrícula, comprueba en un despliegue de prueba el ingreso, los rechazos, el cierre de sesión, el cuaderno y el registro desde dos dispositivos. Comprueba el CSV antes de incorporar estudiantes reales. Para incorporar el cambio al sitio de cursada usa el workflow de Pages.
 
-Documentación del servicio [acceso con código por correo](https://supabase.com/docs/guides/auth/auth-email-passwordless) y [claves de API](https://supabase.com/docs/guides/api/api-keys).
+Documentación del servicio [acceso con código por correo](https://supabase.com/docs/guides/auth/auth-email-passwordless), [configuración del envío SMTP](https://supabase.com/docs/guides/auth/auth-smtp) y [claves de API](https://supabase.com/docs/guides/api/api-keys).
 
 La cuenta externa puede cerrar sesión o elegir «Dejar de colaborar». Esta última opción desactiva la recepción de nuevos eventos para esa cuenta. Las cuentas de la cursada no pueden convertirse en colaboradoras mediante autoinscripción.
 

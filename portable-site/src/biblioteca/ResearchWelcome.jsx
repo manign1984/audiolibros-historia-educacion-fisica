@@ -48,16 +48,16 @@ export default function ResearchWelcome({ dialogRef, enrollmentEnabled = false }
       <div className="research-welcome__access" role="group" aria-label="Opciones para participar en la investigación"
         aria-describedby={enrollmentEnabled ? undefined : 'research-welcome-availability'}>
         {enrollmentEnabled
-          ? <a href="?acceso=colaborar" className="research-welcome__enter">Sí, deseo colaborar en la investigación</a>
-          : <button type="button" className="research-welcome__secondary" disabled>Sí, deseo colaborar en la investigación</button>}
+          ? <a href="?acceso=colaborar" className="research-welcome__choice">Sí, deseo colaborar en la investigación</a>
+          : <button type="button" className="research-welcome__choice" disabled>Sí, deseo colaborar en la investigación</button>}
         <form method="dialog">
-          <button type="submit" className={enrollmentEnabled ? 'research-welcome__secondary' : 'research-welcome__enter'}>
+          <button type="submit" className="research-welcome__choice">
             No deseo colaborar en la investigación
           </button>
         </form>
         {enrollmentEnabled
-          ? <a href="?acceso=ingresar" className="research-welcome__secondary">Ya tengo usuario generado</a>
-          : <button type="button" className="research-welcome__secondary" disabled>Ya tengo usuario generado</button>}
+          ? <a href="?acceso=ingresar" className="research-welcome__choice">Ya tengo usuario generado</a>
+          : <button type="button" className="research-welcome__choice" disabled>Ya tengo usuario generado</button>}
       </div>
     </dialog>
   );
